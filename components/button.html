@@ -1,0 +1,89 @@
+﻿<!-- Variant: Primary -->
+<div class="flex flex-wrap items-center gap-6">
+      <div class="flex flex-col items-start gap-1">
+        <span class="text-label-sm text-light-on-surface-variant">Default</span>
+        <!-- COMPONENT: button-primary -->
+        <button
+          data-component-id="button-primary"
+          data-component-type="button"
+          data-component-variant="primary"
+          type="button"
+          class="inline-flex items-center justify-center bg-light-secondary text-light-on-secondary px-5 py-2.5 rounded font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary hover:text-light-on-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+        >
+          <span data-design-text-token="label-lg">Buy Now</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col items-start gap-1">
+        <span class="text-label-sm text-light-on-surface-variant">Secondary (Navy)</span>
+        <!-- COMPONENT: button-secondary -->
+        <button
+          data-component-id="button-secondary"
+          data-component-type="button"
+          data-component-variant="secondary"
+          type="button"
+          class="inline-flex items-center justify-center bg-light-primary text-light-on-primary px-5 py-2.5 rounded font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+        >
+          <span data-design-text-token="label-lg">Add to Cart</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col items-start gap-1">
+        <span class="text-label-sm text-light-on-surface-variant">Tertiary (Outlined)</span>
+        <!-- COMPONENT: button-tertiary -->
+        <button
+          data-component-id="button-tertiary"
+          data-component-type="button"
+          data-component-variant="tertiary"
+          type="button"
+          class="inline-flex items-center justify-center bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-4 py-2 rounded font-body text-label-lg transition-colors duration-state-change ease-state-change hover:border-light-primary hover:bg-light-surface-container-low"
+        >
+          <span data-design-text-token="label-lg">Compare Specs</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col items-start gap-1">
+        <span class="text-label-sm text-light-on-surface-variant">Disabled</span>
+        <!-- COMPONENT: button-primary-disabled -->
+        <button
+          data-component-id="button-primary-disabled"
+          data-component-type="button"
+          data-component-variant="primary"
+          type="button"
+          disabled
+          class="inline-flex items-center justify-center bg-light-surface-container-high text-light-on-surface-variant px-5 py-2.5 rounded font-body text-label-lg cursor-not-allowed opacity-70"
+        >
+          <span data-design-text-token="label-lg">Out of Stock</span>
+        </button>
+      </div>
+    </div>
+
+<!-- Variant: Icon -->
+<div class="flex flex-wrap items-center gap-4">
+      <!-- COMPONENT: button-icon -->
+      <button
+        data-component-id="button-icon"
+        data-component-type="button"
+        data-component-variant="icon"
+        type="button"
+        aria-label="Add to wishlist"
+        class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change"
+      >
+        <span class="material-symbols-outlined text-title-md">favorite</span>
+      </button>
+    </div>
+
+<!-- Variant: With Icon -->
+<div class="flex flex-wrap items-center gap-4">
+      <!-- COMPONENT: button-with-icon -->
+      <button
+        data-component-id="button-with-icon"
+        data-component-type="button"
+        data-component-variant="with-icon"
+        type="button"
+        class="inline-flex items-center justify-center gap-2 bg-light-primary text-light-on-primary px-4 py-2.5 rounded font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change"
+      >
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_cart</span>
+        <span data-design-text-token="label-lg">Add to Cart</span>
+      </button>
+    </div>
