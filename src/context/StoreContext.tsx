@@ -277,6 +277,54 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
   }, [products, user, adminAuthed, cart, orders]);
 
+  // Sync live catalog & orders from Vercel /api (PostgreSQL) when DATABASE_URL is configured
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      try {
+        const res = await fetch('/api/products');
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!active || !data.configured) return;
+
+        if (Array.isArray(data.products) && data.products.length > 0) {
+          setProducts(data.products);
+        } else {
+          const seedRes = await fetch('/api/products', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ seed: INITIAL_PRODUCTS }),
+          });
+          if (seedRes.ok) {
+            const seeded = await seedRes.json();
+            if (active && Array.isArray(seeded.products) && seeded.products.length > 0) {
+              setProducts(seeded.products);
+            }
+          }
+        }
+      } catch {
+        // Fallback to localStorage / INITIAL_PRODUCTS when offline or running plain Vite dev
+      }
+    })();
+
+    (async () => {
+      try {
+        const res = await fetch('/api/orders');
+        if (!res.ok) return;
+        const data = await res.json();
+        if (active && data.configured && Array.isArray(data.orders) && data.orders.length > 0) {
+          setOrders(data.orders);
+        }
+      } catch {
+        // ignore
+      }
+    })();
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const showToast = (text: string, productImage?: string) => {
     const id = Date.now();
     setToast({ id, text, productImage });
@@ -354,11 +402,21 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const addProduct = (product: Product) => {
     setProducts((prev) => [product, ...prev]);
+    fetch('/api/products', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ product }),
+    }).catch(() => {});
     showToast(`Added "${product.title.slice(0, 40)}..." to store catalog.`, product.image);
   };
 
   const updateProduct = (product: Product) => {
     setProducts((prev) => prev.map((p) => (p.id === product.id ? product : p)));
+    fetch('/api/products', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ product }),
+    }).catch(() => {});
     showToast(`Updated "${product.title.slice(0, 40)}..."`, product.image);
   };
 
@@ -366,11 +424,23 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setProducts((prev) => prev.filter((p) => p.id !== productId));
     setCart((prev) => prev.filter((c) => c.productId !== productId));
     setWishlist((prev) => prev.filter((id) => id !== productId));
+    fetch(`/api/products?id=${encodeURIComponent(productId)}`, {
+      method: 'DELETE',
+    }).catch(() => {});
     showToast('Product deleted from catalog.');
   };
 
   const resetCatalog = () => {
     setProducts(INITIAL_PRODUCTS);
+    fetch('/api/products?reset=true', { method: 'DELETE' })
+      .then(() =>
+        fetch('/api/products', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ seed: INITIAL_PRODUCTS }),
+        })
+      )
+      .catch(() => {});
     showToast('Catalog reset to default Rana Stores inventory.');
   };
 
@@ -484,11 +554,21 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       status: 'Confirmed · Express Dispatch',
     };
     setOrders((prev) => [newOrder, ...prev]);
+    fetch('/api/orders', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ order: newOrder }),
+    }).catch(() => {});
     return newOrder;
   };
 
   const updateOrderStatus = (orderId: string, status: string) => {
     setOrders((prev) => prev.map((o) => (o.id === orderId ? { ...o, status } : o)));
+    fetch('/api/orders', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ orderId, status }),
+    }).catch(() => {});
     showToast(`Order #${orderId} marked as "${status}"`);
   };
 
