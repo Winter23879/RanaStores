@@ -114,7 +114,7 @@ export const AddCardModal: React.FC<AddCardModalProps> = ({ open, onClose, onSav
                     setCardNumber(digits.replace(/(.{4})/g, '$1 ').trim());
                   }}
                   placeholder="4532 0192 8821 4490"
-                  className="flex-1 rounded-[6px] border border-[#888C8C] px-3 py-1.5 font-mono text-[13px] focus:border-[#007185] focus:outline-none"
+                  className="flex-1 rounded-[6px] border border-[#888C8C] px-3 py-1.5 font-mono text-[13px] focus:border-[#0F766E] focus:outline-none"
                 />
               </div>
 
@@ -127,7 +127,7 @@ export const AddCardModal: React.FC<AddCardModalProps> = ({ open, onClose, onSav
                   type="text"
                   value={nickname}
                   onChange={(e) => setNickname(e.target.value)}
-                  className="flex-1 rounded-[6px] border border-[#888C8C] px-3 py-1.5 text-[13px] focus:border-[#007185] focus:outline-none"
+                  className="flex-1 rounded-[6px] border border-[#888C8C] px-3 py-1.5 text-[13px] focus:border-[#0F766E] focus:outline-none"
                 />
               </div>
 
@@ -172,12 +172,12 @@ export const AddCardModal: React.FC<AddCardModalProps> = ({ open, onClose, onSav
                     maxLength={4}
                     value={cvv}
                     onChange={(e) => setCvv(e.target.value.replace(/\D/g, ''))}
-                    className="w-24 rounded-[6px] border border-[#888C8C] px-3 py-1.5 font-mono text-[13px] focus:border-[#007185] focus:outline-none"
+                    className="w-24 rounded-[6px] border border-[#888C8C] px-3 py-1.5 font-mono text-[13px] focus:border-[#0F766E] focus:outline-none"
                   />
                   <button
                     type="button"
                     onClick={() => setShowCvvHelp((v) => !v)}
-                    className="text-[12px] text-[#007185] hover:underline"
+                    className="text-[12px] text-[#0F766E] hover:underline"
                   >
                     (?)
                   </button>
@@ -202,7 +202,7 @@ export const AddCardModal: React.FC<AddCardModalProps> = ({ open, onClose, onSav
                 <button
                   type="button"
                   onClick={() => setShowRbiInfo((v) => !v)}
-                  className="inline-flex items-center gap-0.5 text-[12px] text-[#007185] hover:underline w-fit pl-6"
+                  className="inline-flex items-center gap-0.5 text-[12px] text-[#0F766E] hover:underline w-fit pl-6"
                 >
                   <span>Learn More</span>
                   <span className="material-symbols-outlined text-[14px]">
@@ -256,7 +256,7 @@ export const AddCardModal: React.FC<AddCardModalProps> = ({ open, onClose, onSav
             </button>
             <button
               type="submit"
-              className="px-6 py-1.5 rounded-full bg-[#FFD814] hover:bg-[#F7CA00] text-[#0F1111] font-medium text-[13px] border border-[#FCD200] shadow-2xs"
+              className="px-6 py-1.5 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-medium text-[13px] border border-[#1D4ED8] shadow-2xs"
             >
               Continue
             </button>

@@ -39,7 +39,7 @@ export const CompareBar: React.FC = () => {
           type="button"
           onClick={() => setCompareOpen(true)}
           disabled={compared.length < 2}
-          className="px-4 py-1.5 rounded-full bg-amazon-yellow hover:bg-amazon-yellow-hover disabled:opacity-50 text-[#0F1111] text-[12px] font-semibold whitespace-nowrap"
+          className="px-4 py-1.5 rounded-full bg-amazon-yellow hover:bg-amazon-yellow-hover disabled:opacity-50 text-white text-[12px] font-semibold whitespace-nowrap"
         >
           Compare Specs
         </button>
@@ -97,12 +97,12 @@ export const CompareBar: React.FC = () => {
                             <span className="font-semibold text-success">
                               In Stock ({p.stockCount})
                             </span>
-                            <span className="text-[#007185]">· Price on Request</span>
+                            <span className="text-[#0F766E]">· Price on Request</span>
                           </div>
                           <button
                             type="button"
                             onClick={() => addToCart(p)}
-                            className="w-full py-1.5 rounded-full bg-amazon-yellow hover:bg-amazon-yellow-hover text-[#0F1111] text-[12px] font-medium"
+                            className="w-full py-1.5 rounded-full bg-amazon-yellow hover:bg-amazon-yellow-hover text-white text-[12px] font-medium"
                           >
                             Add to Cart
                           </button>

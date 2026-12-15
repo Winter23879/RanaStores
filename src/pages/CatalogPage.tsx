@@ -701,7 +701,7 @@ export const CatalogPage: React.FC = () => {
               onClick={() => setDealFilter(item.id)}
               className={`whitespace-nowrap py-0.5 border-b-2 transition-colors ${
                 dealFilter === item.id
-                  ? 'border-[#007185] font-bold text-[#0F1111]'
+                  ? 'border-[#0F766E] font-bold text-[#0F1111]'
                   : 'border-transparent hover:border-[#C7511F] hover:text-[#C7511F]'
               }`}
             >
@@ -786,7 +786,7 @@ export const CatalogPage: React.FC = () => {
                     onClick={() => selectCategory(pill.id)}
                     className={`px-3.5 py-2 rounded-[8px] text-[13px] whitespace-nowrap transition-colors ${
                       isActive
-                        ? 'border-2 border-[#002046] font-bold text-[#0F1111] bg-white'
+                        ? 'border-2 border-[#0F172A] font-bold text-[#0F1111] bg-white'
                         : 'border border-[#D5D9D9] font-normal text-[#0F1111] bg-white hover:bg-[#F7F7F7]'
                     }`}
                   >
@@ -834,7 +834,7 @@ export const CatalogPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={clearAllFilters}
-                    className="px-6 py-2.5 rounded-full bg-amazon-yellow hover:bg-amazon-yellow-hover text-[#0F1111] text-[13px] font-semibold"
+                    className="px-6 py-2.5 rounded-full bg-amazon-yellow hover:bg-amazon-yellow-hover text-white text-[13px] font-semibold"
                   >
                     Clear Filters
                   </button>
@@ -889,7 +889,7 @@ export const CatalogPage: React.FC = () => {
                             className={`absolute bottom-2.5 right-2.5 w-9 h-9 rounded-full shadow-sm flex items-center justify-center transition-colors ${
                               isJustAdded
                                 ? 'bg-success text-white'
-                                : 'bg-amazon-yellow hover:bg-amazon-yellow-hover text-[#0F1111]'
+                                : 'bg-amazon-yellow hover:bg-amazon-yellow-hover text-white'
                             }`}
                           >
                             <span className="material-symbols-outlined text-[20px] font-bold">
@@ -915,7 +915,7 @@ export const CatalogPage: React.FC = () => {
                           <span className="font-bold text-success">
                             In Stock ({product.stockCount})
                           </span>
-                          <span className="text-[#007185] font-medium">
+                          <span className="text-[#0F766E] font-medium">
                             Price on Request
                           </span>
                         </div>
@@ -992,14 +992,14 @@ export const CatalogPage: React.FC = () => {
             >
               <div className="flex flex-col items-center text-center pb-3 border-b border-[#E7E7E7]">
                 <span className="text-[12px] text-[#0F1111]">Enquiry Basket</span>
-                <span className="text-[15px] font-bold text-[#007185] tabular-nums">
+                <span className="text-[15px] font-bold text-[#0F766E] tabular-nums">
                   {cart.reduce((s, i) => s + i.quantity, 0)} Item(s)
                 </span>
                 {cart.length > 0 && (
                   <Link
                     to="/checkout"
                     onClick={() => setBuyNowItem(null)}
-                    className="mt-2 w-full py-1.5 px-3 rounded-full bg-amazon-yellow hover:bg-amazon-yellow-hover text-[12px] font-medium text-[#0F1111] text-center shadow-sm"
+                    className="mt-2 w-full py-1.5 px-3 rounded-full bg-amazon-yellow hover:bg-amazon-yellow-hover text-[12px] font-medium text-white text-center shadow-sm"
                   >
                     Proceed to Buy
                   </Link>
@@ -1036,7 +1036,7 @@ export const CatalogPage: React.FC = () => {
                             className="max-h-full max-w-full object-contain rounded"
                           />
                         </Link>
-                        <span className="text-[12px] font-semibold text-[#007185]">
+                        <span className="text-[12px] font-semibold text-[#0F766E]">
                           In Stock ({prod.stockCount})
                         </span>
                         <div className="w-[116px] h-7 rounded-full border-2 border-amazon-yellow bg-white flex items-center justify-between px-2">

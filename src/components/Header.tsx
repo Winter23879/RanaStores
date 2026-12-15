@@ -144,7 +144,7 @@ export const Header: React.FC = () => {
             <button
               type="submit"
               aria-label="Search products"
-              className="bg-amazon-yellow hover:bg-amazon-yellow-hover text-[#0F1111] px-4 py-2.5 flex items-center justify-center transition-colors"
+              className="bg-amazon-yellow hover:bg-amazon-yellow-hover text-white px-4 py-2.5 flex items-center justify-center transition-colors"
             >
               <span className="material-symbols-outlined text-[20px]">search</span>
             </button>
@@ -182,7 +182,7 @@ export const Header: React.FC = () => {
                             setAccountMenuOpen(false);
                             setAuthModalOpen(true, 'login');
                           }}
-                          className="w-full py-2 rounded-full bg-[#FFD814] hover:bg-[#F7CA00] font-semibold text-[#0F1111]"
+                          className="w-full py-2 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] font-semibold text-white"
                         >
                           Sign In
                         </button>
@@ -194,7 +194,7 @@ export const Header: React.FC = () => {
                               setAccountMenuOpen(false);
                               setAuthModalOpen(true, 'signup');
                             }}
-                            className="text-[#007185] hover:underline font-semibold"
+                            className="text-[#0F766E] hover:underline font-semibold"
                           >
                             Start here.
                           </button>
@@ -268,7 +268,7 @@ export const Header: React.FC = () => {
               to="/cart"
               className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-full transition-colors ${
                 location.pathname === '/cart'
-                  ? 'bg-amazon-yellow text-[#0F1111] font-semibold'
+                  ? 'bg-amazon-yellow text-white font-semibold'
                   : 'bg-white/15 hover:bg-white/25 text-white'
               }`}
             >
@@ -281,7 +281,7 @@ export const Header: React.FC = () => {
                 className={`inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full font-mono text-[11px] font-bold tabular-nums ${
                   location.pathname === '/cart'
                     ? 'bg-[#0F1111] text-white'
-                    : 'bg-amazon-yellow text-[#0F1111]'
+                    : 'bg-amazon-yellow text-white'
                 }`}
               >
                 {totalItems}
@@ -358,7 +358,7 @@ export const Header: React.FC = () => {
 
           <Link
             to="/catalog?deal=diwali"
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amazon-yellow hover:bg-amazon-yellow-hover text-[#0F1111] font-body text-[11px] font-bold uppercase shrink-0 transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amazon-yellow hover:bg-amazon-yellow-hover text-white font-body text-[11px] font-bold uppercase shrink-0 transition-colors"
           >
             <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
               celebration
@@ -402,7 +402,7 @@ export const Header: React.FC = () => {
               />
               <button
                 type="submit"
-                className="px-5 py-2 rounded-full bg-amazon-yellow hover:bg-amazon-yellow-hover text-[#0F1111] font-body text-label-md shrink-0"
+                className="px-5 py-2 rounded-full bg-amazon-yellow hover:bg-amazon-yellow-hover text-white font-body text-label-md shrink-0"
               >
                 Apply
               </button>
@@ -416,7 +416,7 @@ export const Header: React.FC = () => {
                     setPincode(pin);
                     setShowPinModal(false);
                   }}
-                  className="px-3 py-1 rounded-full bg-[#F3F4F6] hover:bg-amazon-yellow/30 text-[12px] font-medium text-[#0F1111]"
+                  className="px-3 py-1 rounded-full bg-[#F3F4F6] hover:bg-amazon-yellow/30 text-[12px] font-medium text-white"
                 >
                   {label}
                 </button>

@@ -81,7 +81,7 @@ export const AuthModal: React.FC = () => {
             }}
             className={`py-3 text-[13px] font-bold border-b-2 transition-colors ${
               authModalTab === 'login'
-                ? 'border-[#002046] text-[#0F1111] bg-white'
+                ? 'border-[#0F172A] text-[#0F1111] bg-white'
                 : 'border-transparent text-gray-500 hover:text-[#0F1111]'
             }`}
           >
@@ -95,7 +95,7 @@ export const AuthModal: React.FC = () => {
             }}
             className={`py-3 text-[13px] font-bold border-b-2 transition-colors ${
               authModalTab === 'signup'
-                ? 'border-[#002046] text-[#0F1111] bg-white'
+                ? 'border-[#0F172A] text-[#0F1111] bg-white'
                 : 'border-transparent text-gray-500 hover:text-[#0F1111]'
             }`}
           >
@@ -119,7 +119,7 @@ export const AuthModal: React.FC = () => {
                   value={loginInput}
                   onChange={(e) => setLoginInput(e.target.value)}
                   placeholder="you@example.com or +91 98480 12345"
-                  className="rounded-lg border border-gray-300 px-3 py-2 focus:border-[#007185] focus:outline-none"
+                  className="rounded-lg border border-gray-300 px-3 py-2 focus:border-[#0F766E] focus:outline-none"
                 />
               </label>
 
@@ -130,13 +130,13 @@ export const AuthModal: React.FC = () => {
                   value={loginPassword}
                   onChange={(e) => setLoginPassword(e.target.value)}
                   placeholder="Enter password"
-                  className="rounded-lg border border-gray-300 px-3 py-2 focus:border-[#007185] focus:outline-none"
+                  className="rounded-lg border border-gray-300 px-3 py-2 focus:border-[#0F766E] focus:outline-none"
                 />
               </label>
 
               <button
                 type="submit"
-                className="w-full py-2.5 rounded-full bg-[#FFD814] hover:bg-[#F7CA00] text-[#0F1111] font-semibold text-[13px] border border-[#FCD200] mt-1"
+                className="w-full py-2.5 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-[13px] border border-[#1D4ED8] mt-1"
               >
                 Sign In
               </button>
@@ -150,7 +150,7 @@ export const AuthModal: React.FC = () => {
                   value={signupName}
                   onChange={(e) => setSignupName(e.target.value)}
                   placeholder="First and last name"
-                  className="rounded-lg border border-gray-300 px-3 py-2 focus:border-[#007185] focus:outline-none"
+                  className="rounded-lg border border-gray-300 px-3 py-2 focus:border-[#0F766E] focus:outline-none"
                 />
               </label>
 
@@ -161,7 +161,7 @@ export const AuthModal: React.FC = () => {
                   value={signupEmail}
                   onChange={(e) => setSignupEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="rounded-lg border border-gray-300 px-3 py-2 focus:border-[#007185] focus:outline-none"
+                  className="rounded-lg border border-gray-300 px-3 py-2 focus:border-[#0F766E] focus:outline-none"
                 />
               </label>
 
@@ -172,7 +172,7 @@ export const AuthModal: React.FC = () => {
                   value={signupPhone}
                   onChange={(e) => setSignupPhone(e.target.value)}
                   placeholder="+91 98480 12345"
-                  className="rounded-lg border border-gray-300 px-3 py-2 focus:border-[#007185] focus:outline-none"
+                  className="rounded-lg border border-gray-300 px-3 py-2 focus:border-[#0F766E] focus:outline-none"
                 />
               </label>
 
@@ -183,13 +183,13 @@ export const AuthModal: React.FC = () => {
                   value={signupPassword}
                   onChange={(e) => setSignupPassword(e.target.value)}
                   placeholder="At least 4 characters"
-                  className="rounded-lg border border-gray-300 px-3 py-2 focus:border-[#007185] focus:outline-none"
+                  className="rounded-lg border border-gray-300 px-3 py-2 focus:border-[#0F766E] focus:outline-none"
                 />
               </label>
 
               <button
                 type="submit"
-                className="w-full py-2.5 rounded-full bg-[#FFD814] hover:bg-[#F7CA00] text-[#0F1111] font-semibold text-[13px] border border-[#FCD200] mt-1"
+                className="w-full py-2.5 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-[13px] border border-[#1D4ED8] mt-1"
               >
                 Create your Rana Stores account
               </button>

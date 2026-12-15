@@ -52,7 +52,7 @@ export const WishlistDrawer: React.FC = () => {
               <Link
                 to="/catalog"
                 onClick={() => setWishlistOpen(false)}
-                className="mt-2 px-6 py-2.5 rounded-full bg-amazon-yellow hover:bg-amazon-yellow-hover text-[#0F1111] text-[13px] font-semibold"
+                className="mt-2 px-6 py-2.5 rounded-full bg-amazon-yellow hover:bg-amazon-yellow-hover text-white text-[13px] font-semibold"
               >
                 Explore Today&apos;s Deals
               </Link>
@@ -86,13 +86,13 @@ export const WishlistDrawer: React.FC = () => {
                     <span className="font-semibold text-success">
                       In Stock ({product.stockCount})
                     </span>
-                    <span className="text-[#007185]">· Price on Request</span>
+                    <span className="text-[#0F766E]">· Price on Request</span>
                   </div>
                   <div className="flex items-center gap-2 mt-1">
                     <button
                       type="button"
                       onClick={() => addToCart(product)}
-                      className="px-4 py-1.5 rounded-full bg-amazon-yellow hover:bg-amazon-yellow-hover text-[#0F1111] text-[12px] font-medium"
+                      className="px-4 py-1.5 rounded-full bg-amazon-yellow hover:bg-amazon-yellow-hover text-white text-[12px] font-medium"
                     >
                       Add to Cart
                     </button>

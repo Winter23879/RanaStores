@@ -16,7 +16,7 @@ export const Footer: React.FC = () => {
   return (
     <footer className="bg-[#16191D] text-white/90 mt-auto">
       {/* Newsletter / Deal Alert Bar */}
-      <div className="bg-[#002046] border-b border-white/10">
+      <div className="bg-[#0F172A] border-b border-white/10">
         <div className="max-w-[1440px] mx-auto px-page-margin py-6 flex flex-col md:flex-row items-center justify-between gap-4">
           <div>
             <h3 className="font-headline text-[18px] font-bold text-white">
@@ -43,7 +43,7 @@ export const Footer: React.FC = () => {
               />
               <button
                 type="submit"
-                className="px-6 py-2.5 rounded-full bg-amazon-yellow hover:bg-amazon-yellow-hover text-[#0F1111] text-[13px] font-semibold whitespace-nowrap transition-colors"
+                className="px-6 py-2.5 rounded-full bg-amazon-yellow hover:bg-amazon-yellow-hover text-white text-[13px] font-semibold whitespace-nowrap transition-colors"
               >
                 Notify Me
               </button>

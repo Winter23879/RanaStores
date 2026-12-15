@@ -370,12 +370,12 @@ export const AdminDashboardPage: React.FC = () => {
                 <p className="text-[12px] text-gray-500">Inventory, Catalog &amp; Order Control</p>
               </div>
             </div>
-            <Link to="/" className="text-[12px] text-[#007185] hover:underline">
+            <Link to="/" className="text-[12px] text-[#0F766E] hover:underline">
               ← Storefront
             </Link>
           </div>
 
-          <div className="rounded-xl bg-[#EEF3FA] p-3 text-[12px] text-[#002046]">
+          <div className="rounded-xl bg-[#EEF3FA] p-3 text-[12px] text-[#0F172A]">
             Demo Admin Credentials: <strong>admin@ranastores.in</strong> /{' '}
             <strong>admin123</strong>
           </div>
@@ -393,7 +393,7 @@ export const AdminDashboardPage: React.FC = () => {
                 type="email"
                 value={adminEmail}
                 onChange={(e) => setAdminEmail(e.target.value)}
-                className="rounded-xl border border-gray-300 px-3.5 py-2.5 focus:border-[#002046] focus:outline-none"
+                className="rounded-xl border border-gray-300 px-3.5 py-2.5 focus:border-[#0F172A] focus:outline-none"
               />
             </label>
             <label className="flex flex-col gap-1">
@@ -402,12 +402,12 @@ export const AdminDashboardPage: React.FC = () => {
                 type="password"
                 value={adminPass}
                 onChange={(e) => setAdminPass(e.target.value)}
-                className="rounded-xl border border-gray-300 px-3.5 py-2.5 focus:border-[#002046] focus:outline-none"
+                className="rounded-xl border border-gray-300 px-3.5 py-2.5 focus:border-[#0F172A] focus:outline-none"
               />
             </label>
             <button
               type="submit"
-              className="w-full py-3 rounded-full bg-[#FFD814] hover:bg-[#F7CA00] text-[#0F1111] font-semibold text-[14px] border border-[#FCD200] mt-1"
+              className="w-full py-3 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-[14px] border border-[#1D4ED8] mt-1"
             >
               Sign in to Admin Dashboard
             </button>
@@ -420,7 +420,7 @@ export const AdminDashboardPage: React.FC = () => {
   return (
     <div className="min-h-screen flex flex-col bg-[#F5F6F8] text-[#0F1111]">
       {/* Admin Top Bar */}
-      <header className="sticky top-0 z-40 bg-[#002046] text-white shadow-sm">
+      <header className="sticky top-0 z-40 bg-[#0F172A] text-white shadow-sm">
         <div className="max-w-[1440px] mx-auto px-page-margin py-3 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <span className="w-9 h-9 rounded-xl bg-festival-gold text-[#0F1111] flex items-center justify-center font-headline font-bold">
@@ -483,7 +483,7 @@ export const AdminDashboardPage: React.FC = () => {
               onClick={() => setActiveTab('inventory')}
               className={`px-5 py-2 rounded-full text-[13px] font-semibold ${
                 activeTab === 'inventory'
-                  ? 'bg-[#002046] text-white'
+                  ? 'bg-[#0F172A] text-white'
                   : 'bg-white text-[#0F1111] hover:bg-gray-100'
               }`}
             >
@@ -498,7 +498,7 @@ export const AdminDashboardPage: React.FC = () => {
               }}
               className={`px-5 py-2 rounded-full text-[13px] font-semibold ${
                 activeTab === 'add'
-                  ? 'bg-[#FFD814] text-[#0F1111]'
+                  ? 'bg-[#2563EB] text-white'
                   : 'bg-white text-[#0F1111] hover:bg-gray-100'
               }`}
             >
@@ -509,7 +509,7 @@ export const AdminDashboardPage: React.FC = () => {
               onClick={() => setActiveTab('orders')}
               className={`px-5 py-2 rounded-full text-[13px] font-semibold ${
                 activeTab === 'orders'
-                  ? 'bg-[#002046] text-white'
+                  ? 'bg-[#0F172A] text-white'
                   : 'bg-white text-[#0F1111] hover:bg-gray-100'
               }`}
             >
@@ -579,7 +579,7 @@ export const AdminDashboardPage: React.FC = () => {
                           <div className="min-w-0 max-w-md">
                             <Link
                               to={`/product/${p.slug}`}
-                              className="font-semibold text-[#0F1111] hover:text-[#007185] line-clamp-1"
+                              className="font-semibold text-[#0F1111] hover:text-[#0F766E] line-clamp-1"
                             >
                               {p.title}
                             </Link>
@@ -591,7 +591,7 @@ export const AdminDashboardPage: React.FC = () => {
                       </td>
                       <td className="py-3 px-3 whitespace-nowrap">{p.category}</td>
                       <td className="py-3 px-3 whitespace-nowrap">
-                        <span className="text-[12px] font-medium text-[#007185]">
+                        <span className="text-[12px] font-medium text-[#0F766E]">
                           Price on Request
                         </span>
                       </td>
@@ -625,7 +625,7 @@ export const AdminDashboardPage: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => startEditProduct(p)}
-                            className="px-3.5 py-1.5 rounded-full bg-[#EEF3FA] hover:bg-[#002046] text-[#002046] hover:text-white text-[12px] font-semibold transition-colors"
+                            className="px-3.5 py-1.5 rounded-full bg-[#EEF3FA] hover:bg-[#0F172A] text-[#0F172A] hover:text-white text-[12px] font-semibold transition-colors"
                           >
                             Edit
                           </button>
@@ -689,7 +689,7 @@ export const AdminDashboardPage: React.FC = () => {
                     <select
                       value={category}
                       onChange={(e) => handleCategoryChange(e.target.value as CategoryName)}
-                      className="rounded-xl border-2 border-[#002046] bg-[#F8F9FB] px-3 py-2 font-semibold"
+                      className="rounded-xl border-2 border-[#0F172A] bg-[#F8F9FB] px-3 py-2 font-semibold"
                     >
                       {CATEGORIES.map((c) => (
                         <option key={c} value={c}>
@@ -783,7 +783,7 @@ export const AdminDashboardPage: React.FC = () => {
                       <div
                         key={idx}
                         className={`relative group aspect-square rounded-xl border bg-white p-1.5 flex items-center justify-center overflow-hidden ${
-                          idx === 0 ? 'border-2 border-[#002046]' : 'border-gray-200'
+                          idx === 0 ? 'border-2 border-[#0F172A]' : 'border-gray-200'
                         }`}
                       >
                         <img
@@ -792,7 +792,7 @@ export const AdminDashboardPage: React.FC = () => {
                           className="max-h-full max-w-full object-contain"
                         />
                         {idx === 0 ? (
-                          <span className="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-[#002046] text-white text-[9px] font-bold">
+                          <span className="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-[#0F172A] text-white text-[9px] font-bold">
                             MAIN
                           </span>
                         ) : (
@@ -817,7 +817,7 @@ export const AdminDashboardPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => fileInputRef.current?.click()}
-                      className="aspect-square rounded-xl border-2 border-dashed border-gray-300 hover:border-[#002046] hover:bg-[#F8F9FB] flex flex-col items-center justify-center gap-1 text-gray-500 hover:text-[#002046] transition-colors cursor-pointer"
+                      className="aspect-square rounded-xl border-2 border-dashed border-gray-300 hover:border-[#0F172A] hover:bg-[#F8F9FB] flex flex-col items-center justify-center gap-1 text-gray-500 hover:text-[#0F172A] transition-colors cursor-pointer"
                     >
                       <span className="text-[28px] font-light leading-none">+</span>
                       <span className="text-[11px] font-semibold">Add Image</span>
@@ -853,14 +853,14 @@ export const AdminDashboardPage: React.FC = () => {
                 <div className="rounded-2xl bg-[#EEF3FA] p-5 flex flex-col gap-4 border border-[#D0E0F5]">
                   <div className="flex items-center justify-between">
                     <div>
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#007185]">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#0F766E]">
                         Smart Category Filters
                       </span>
-                      <h3 className="font-headline text-[16px] font-bold text-[#002046]">
+                      <h3 className="font-headline text-[16px] font-bold text-[#0F172A]">
                         {category} Attributes
                       </h3>
                     </div>
-                    <span className="px-2.5 py-0.5 rounded-full bg-white text-[11px] font-semibold text-[#002046]">
+                    <span className="px-2.5 py-0.5 rounded-full bg-white text-[11px] font-semibold text-[#0F172A]">
                       {selectedFilterLabels.length} selected
                     </span>
                   </div>
@@ -883,8 +883,8 @@ export const AdminDashboardPage: React.FC = () => {
                                 onClick={() => toggleFilterLabel(opt.label)}
                                 className={`px-3 py-1 rounded-full text-[12px] border transition-colors ${
                                   active
-                                    ? 'bg-[#002046] text-white border-[#002046] font-semibold'
-                                    : 'bg-white text-[#0F1111] border-gray-300 hover:border-[#007185]'
+                                    ? 'bg-[#0F172A] text-white border-[#0F172A] font-semibold'
+                                    : 'bg-white text-[#0F1111] border-gray-300 hover:border-[#0F766E]'
                                 }`}
                               >
                                 {active ? '✓ ' : ''}
@@ -986,7 +986,7 @@ export const AdminDashboardPage: React.FC = () => {
 
                 <button
                   type="submit"
-                  className="w-full py-3.5 rounded-full bg-[#FFD814] hover:bg-[#F7CA00] text-[#0F1111] font-semibold text-[14px] border border-[#FCD200] shadow-sm"
+                  className="w-full py-3.5 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-[14px] border border-[#1D4ED8] shadow-sm"
                 >
                   {editingProductId ? 'Save Product Changes' : 'Publish Product to Store'}
                 </button>
@@ -996,7 +996,7 @@ export const AdminDashboardPage: React.FC = () => {
               <div className="lg:col-span-12 rounded-2xl border border-gray-200 bg-[#FAFBFD] p-5 flex flex-col gap-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#007185]">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#0F766E]">
                       Product Information Sections ({category})
                     </span>
                     <h3 className="font-headline text-[16px] font-bold text-[#0F1111]">
@@ -1034,7 +1034,7 @@ export const AdminDashboardPage: React.FC = () => {
                               {sec.title}
                             </span>
                             {filledCount > 0 && (
-                              <span className="px-2 py-0.5 rounded-full bg-[#EEF3FA] text-[#002046] text-[10px] font-bold">
+                              <span className="px-2 py-0.5 rounded-full bg-[#EEF3FA] text-[#0F172A] text-[10px] font-bold">
                                 {filledCount} filled
                               </span>
                             )}
@@ -1060,7 +1060,7 @@ export const AdminDashboardPage: React.FC = () => {
                                     }))
                                   }
                                   placeholder={field.placeholder}
-                                  className="rounded-lg border border-gray-300 px-2.5 py-1.5 text-[12px] focus:border-[#002046] focus:outline-none"
+                                  className="rounded-lg border border-gray-300 px-2.5 py-1.5 text-[12px] focus:border-[#0F172A] focus:outline-none"
                                 />
                               </label>
                             ))}

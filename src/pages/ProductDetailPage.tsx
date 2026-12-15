@@ -225,8 +225,8 @@ export const ProductDetailPage: React.FC = () => {
                     onClick={() => setActiveImgIdx(idx)}
                     className={`w-[50px] h-[50px] rounded-[8px] overflow-hidden bg-[#F7F7F7] p-0.5 transition-all ${
                       activeImgIdx === idx
-                        ? 'ring-2 ring-[#007185] border border-white'
-                        : 'border border-[#D5D9D9] hover:border-[#007185]'
+                        ? 'ring-2 ring-[#0F766E] border border-white'
+                        : 'border border-[#D5D9D9] hover:border-[#0F766E]'
                     }`}
                   >
                     <img
@@ -274,7 +274,7 @@ export const ProductDetailPage: React.FC = () => {
                 {zoomState.active && (
                   <div
                     aria-hidden="true"
-                    className="hidden lg:block pointer-events-none absolute w-36 h-36 border border-[#007185]/60 bg-[#007185]/15 rounded-sm -translate-x-1/2 -translate-y-1/2"
+                    className="hidden lg:block pointer-events-none absolute w-36 h-36 border border-[#0F766E]/60 bg-[#0F766E]/15 rounded-sm -translate-x-1/2 -translate-y-1/2"
                     style={{ left: `${zoomState.xPct}%`, top: `${zoomState.yPct}%` }}
                   />
                 )}
@@ -331,7 +331,7 @@ export const ProductDetailPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setShowFullViewModal(true)}
-              className="text-[12px] text-[#007185] hover:text-[#C7511F] hover:underline text-center"
+              className="text-[12px] text-[#0F766E] hover:text-[#C7511F] hover:underline text-center"
             >
               Roll over image to zoom in · Click to see full view
             </button>
@@ -339,7 +339,7 @@ export const ProductDetailPage: React.FC = () => {
             {/* Ask Rana Assistant Quick Chips */}
             <div className="pt-2 border-t border-[#E7E7E7] flex flex-col gap-2">
               <div className="flex items-center gap-1.5 text-[12px] font-bold text-[#0F1111]">
-                <span className="material-symbols-outlined text-[16px] text-[#007185]">
+                <span className="material-symbols-outlined text-[16px] text-[#0F766E]">
                   auto_awesome
                 </span>
                 <span>Ask Rana Assistant</span>
@@ -350,7 +350,7 @@ export const ProductDetailPage: React.FC = () => {
                     key={item.q}
                     type="button"
                     onClick={() => setAskAnswer(item.a)}
-                    className="px-3 py-1.5 rounded-full bg-[#D8EAFF] hover:bg-[#BFE0FF] text-[#002046] text-[11px] font-medium transition-colors"
+                    className="px-3 py-1.5 rounded-full bg-[#D8EAFF] hover:bg-[#BFE0FF] text-[#0F172A] text-[11px] font-medium transition-colors"
                   >
                     {item.q}
                   </button>
@@ -373,7 +373,7 @@ export const ProductDetailPage: React.FC = () => {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <Link
                   to={`/catalog?q=${encodeURIComponent(product.brand)}`}
-                  className="text-[13px] text-[#007185] hover:text-[#C7511F] hover:underline"
+                  className="text-[13px] text-[#0F766E] hover:text-[#C7511F] hover:underline"
                 >
                   Visit the {product.brand} Store
                 </Link>
@@ -382,7 +382,7 @@ export const ProductDetailPage: React.FC = () => {
                   onClick={() => toggleCompare(product.id)}
                   className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-colors ${
                     isComparing
-                      ? 'bg-[#002046] text-white border-[#002046]'
+                      ? 'bg-[#0F172A] text-white border-[#0F172A]'
                       : 'bg-[#F7F7F7] hover:bg-[#E7E7E7] text-[#0F1111] border-[#D5D9D9]'
                   }`}
                 >
@@ -405,7 +405,7 @@ export const ProductDetailPage: React.FC = () => {
                       </span>
                     ))}
                   </span>
-                  <span className="text-[#007185]">({product.reviewCountLabel})</span>
+                  <span className="text-[#0F766E]">({product.reviewCountLabel})</span>
                 </a>
                 <span className="text-gray-300">|</span>
                 <span className="px-2 py-0.5 rounded-[4px] bg-[#232F3E] text-white text-[11px] font-semibold">
@@ -418,7 +418,7 @@ export const ProductDetailPage: React.FC = () => {
             {/* Availability & Store Quote (No prices shown) */}
             <div className="flex flex-col gap-1 pb-3 border-b border-[#E7E7E7]">
               <div className="flex items-center gap-2.5">
-                <span className="font-headline text-[22px] font-bold text-[#007185]">
+                <span className="font-headline text-[22px] font-bold text-[#0F766E]">
                   Price on Request
                 </span>
                 <span className="px-2.5 py-0.5 rounded-full bg-success/10 text-success text-[12px] font-semibold">
@@ -431,7 +431,7 @@ export const ProductDetailPage: React.FC = () => {
               <div className="text-[13px] text-[#0F1111]">
                 <strong>EMI:</strong> <span className="font-semibold">{emiLabel}</span>
               </div>
-              <div className="text-[12px] text-[#007185]">
+              <div className="text-[12px] text-[#0F766E]">
                 GST Input Tax Credit invoice available on all purchases.
               </div>
             </div>
@@ -450,21 +450,21 @@ export const ProductDetailPage: React.FC = () => {
                   <p className="text-[#333333] mt-0.5 line-clamp-2">
                     Up to ₹3,000 off on HDFC &amp; ICICI Cards
                   </p>
-                  <span className="text-[#007185] font-medium mt-1 inline-block">3 offers ›</span>
+                  <span className="text-[#0F766E] font-medium mt-1 inline-block">3 offers ›</span>
                 </div>
                 <div className="rounded-[8px] border border-[#D5D9D9] p-2.5 shadow-2xs text-[11px]">
                   <div className="font-bold text-[#0F1111]">Cashback</div>
                   <p className="text-[#333333] mt-0.5 line-clamp-2">
                     Flat ₹1,500 off with code DIWALI10
                   </p>
-                  <span className="text-[#007185] font-medium mt-1 inline-block">2 offers ›</span>
+                  <span className="text-[#0F766E] font-medium mt-1 inline-block">2 offers ›</span>
                 </div>
                 <div className="rounded-[8px] border border-[#D5D9D9] p-2.5 shadow-2xs text-[11px]">
                   <div className="font-bold text-[#0F1111]">Partner Offers</div>
                   <p className="text-[#333333] mt-0.5 line-clamp-2">
                     Get GST invoice &amp; save up to 18%
                   </p>
-                  <span className="text-[#007185] font-medium mt-1 inline-block">1 offer ›</span>
+                  <span className="text-[#0F766E] font-medium mt-1 inline-block">1 offer ›</span>
                 </div>
               </div>
             </div>
@@ -483,7 +483,7 @@ export const ProductDetailPage: React.FC = () => {
                       onClick={() => setSelectedVariantIdx(idx)}
                       className={`px-3 py-2 rounded-[8px] text-left text-[12px] transition-all ${
                         selectedVariantIdx === idx
-                          ? 'border-2 border-[#007185] bg-[#F0F8FA] font-bold'
+                          ? 'border-2 border-[#0F766E] bg-[#F0F8FA] font-bold'
                           : 'border border-[#D5D9D9] bg-white hover:bg-[#F7F7F7]'
                       }`}
                     >
@@ -537,7 +537,7 @@ export const ProductDetailPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setShowMoreAbout((v) => !v)}
-                  className="text-[12px] font-medium text-[#007185] hover:underline w-fit mt-0.5"
+                  className="text-[12px] font-medium text-[#0F766E] hover:underline w-fit mt-0.5"
                 >
                   {showMoreAbout ? 'See less' : '› See more product details'}
                 </button>
@@ -547,12 +547,12 @@ export const ProductDetailPage: React.FC = () => {
 
           {/* RIGHT 3 COLS: Buy Box with Trust Icons ABOVE Add to Cart */}
           <aside className="lg:col-span-3 lg:sticky lg:top-28 border border-[#D5D9D9] rounded-[10px] p-4 bg-white flex flex-col gap-3 text-[13px]">
-            <div className="font-headline text-[20px] font-bold text-[#007185]">
+            <div className="font-headline text-[20px] font-bold text-[#0F766E]">
               Price on Request
             </div>
 
             <div className="text-[13px] leading-snug">
-              <span className="text-[#007185] font-medium">{pinStatus}</span>.{' '}
+              <span className="text-[#0F766E] font-medium">{pinStatus}</span>.{' '}
               <span className="text-[#565959]">Order within 14 hrs 56 mins.</span>
             </div>
 
@@ -571,7 +571,7 @@ export const ProductDetailPage: React.FC = () => {
               <button
                 type="button"
                 onClick={handlePincodeCheck}
-                className="text-[12px] text-[#007185] hover:underline font-medium"
+                className="text-[12px] text-[#0F766E] hover:underline font-medium"
               >
                 Update
               </button>
@@ -589,10 +589,10 @@ export const ProductDetailPage: React.FC = () => {
                 { icon: 'workspace_premium', label: 'Rana Assured' },
               ].map((t) => (
                 <div key={t.label} className="flex flex-col items-center gap-1">
-                  <span className="w-8 h-8 rounded-full bg-[#F0F7FF] flex items-center justify-center text-[#007185]">
+                  <span className="w-8 h-8 rounded-full bg-[#F0F7FF] flex items-center justify-center text-[#0F766E]">
                     <span className="material-symbols-outlined text-[16px]">{t.icon}</span>
                   </span>
-                  <span className="text-[10px] leading-tight text-[#007185] font-medium">
+                  <span className="text-[10px] leading-tight text-[#0F766E] font-medium">
                     {t.label}
                   </span>
                 </div>
@@ -605,7 +605,7 @@ export const ProductDetailPage: React.FC = () => {
                 type="checkbox"
                 checked={exchangeApplied}
                 onChange={(e) => setExchangeApplied(e.target.checked)}
-                className="mt-0.5 rounded text-[#007185]"
+                className="mt-0.5 rounded text-[#0F766E]"
               />
               <span>
                 <strong>With Exchange:</strong> Save up to ₹5,500 on old appliance pickup
@@ -636,7 +636,7 @@ export const ProductDetailPage: React.FC = () => {
               <button
                 type="button"
                 onClick={handleAddToCart}
-                className="w-full py-2.5 px-4 rounded-full bg-[#FFD814] hover:bg-[#F7CA00] text-[#0F1111] font-medium text-[13px] border border-[#FCD200] shadow-2xs transition-colors"
+                className="w-full py-2.5 px-4 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-medium text-[13px] border border-[#1D4ED8] shadow-2xs transition-colors"
               >
                 {addedFeedback ? '✓ Added to Cart' : 'Add to Cart'}
               </button>
@@ -656,11 +656,11 @@ export const ProductDetailPage: React.FC = () => {
               </div>
               <div className="flex justify-between">
                 <span>Sold by</span>
-                <span className="text-[#007185]">{product.seller}</span>
+                <span className="text-[#0F766E]">{product.seller}</span>
               </div>
               <div className="flex justify-between">
                 <span>Payment</span>
-                <span className="text-[#007185]">Secure transaction</span>
+                <span className="text-[#0F766E]">Secure transaction</span>
               </div>
             </div>
 
@@ -676,7 +676,7 @@ export const ProductDetailPage: React.FC = () => {
                   }
                   className="mt-0.5"
                 />
-                <span className="text-[#007185]">
+                <span className="text-[#0F766E]">
                   1 Year Total Protection Plan (Ask Store)
                 </span>
               </label>
@@ -689,7 +689,7 @@ export const ProductDetailPage: React.FC = () => {
                   }
                   className="mt-0.5"
                 />
-                <span className="text-[#007185]">
+                <span className="text-[#0F766E]">
                   2 Year Extended Warranty Plan (Ask Store)
                 </span>
               </label>
@@ -721,7 +721,7 @@ export const ProductDetailPage: React.FC = () => {
                               [item.id]: !prev[item.id],
                             }))
                           }
-                          className="rounded text-[#007185]"
+                          className="rounded text-[#0F766E]"
                         />
                         <span className="text-[11px] font-semibold text-success">
                           In Stock ({item.stockCount})
@@ -746,7 +746,7 @@ export const ProductDetailPage: React.FC = () => {
               <div className="flex flex-col items-center lg:items-start gap-2 shrink-0">
                 <div className="text-[14px]">
                   Selected:{' '}
-                  <strong className="text-[18px] text-[#007185]">
+                  <strong className="text-[18px] text-[#0F766E]">
                     {fbtCount} {fbtCount === 1 ? 'item' : 'items'} · Price on Request
                   </strong>
                 </div>
@@ -754,7 +754,7 @@ export const ProductDetailPage: React.FC = () => {
                   type="button"
                   disabled={fbtCount === 0}
                   onClick={handleAddFbtBundle}
-                  className="px-6 py-2.5 rounded-full bg-[#FFD814] hover:bg-[#F7CA00] disabled:opacity-50 text-[#0F1111] text-[13px] font-medium border border-[#FCD200]"
+                  className="px-6 py-2.5 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] disabled:opacity-50 text-white text-[13px] font-medium border border-[#1D4ED8]"
                 >
                   Add {fbtCount === 3 ? 'all 3' : fbtCount} to Cart
                 </button>
@@ -772,7 +772,7 @@ export const ProductDetailPage: React.FC = () => {
               </h2>
               <Link
                 to={`/catalog?cat=${encodeURIComponent(product.category)}`}
-                className="text-[13px] text-[#007185] hover:underline"
+                className="text-[13px] text-[#0F766E] hover:underline"
               >
                 See more in {product.categoryLabel} ›
               </Link>
@@ -799,7 +799,7 @@ export const ProductDetailPage: React.FC = () => {
                     </div>
                     <div className="text-[12px] text-[#DE7921] font-semibold">
                       ★ {rel.rating.toFixed(1)}{' '}
-                      <span className="text-[#007185] font-normal">({rel.reviewCountLabel})</span>
+                      <span className="text-[#0F766E] font-normal">({rel.reviewCountLabel})</span>
                     </div>
                   </Link>
                   <div className="flex items-center justify-between pt-1">
@@ -809,7 +809,7 @@ export const ProductDetailPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => addToCart(rel)}
-                      className="px-3.5 py-1 rounded-full bg-[#FFD814] hover:bg-[#F7CA00] text-[11px] font-medium"
+                      className="px-3.5 py-1 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-[11px] font-medium"
                     >
                       Add
                     </button>
@@ -848,7 +848,7 @@ export const ProductDetailPage: React.FC = () => {
                   </div>
                   <div className="text-[12px] text-[#DE7921] font-semibold">
                     ★ {item.rating.toFixed(1)}{' '}
-                    <span className="text-[#007185] font-normal">({item.reviewCountLabel})</span>
+                    <span className="text-[#0F766E] font-normal">({item.reviewCountLabel})</span>
                   </div>
                   <div className="text-[12px] font-semibold text-success">
                     In Stock ({item.stockCount}) · Price on Request
@@ -925,7 +925,7 @@ export const ProductDetailPage: React.FC = () => {
             >
               <span>
                 Would you like to{' '}
-                <span className="text-[#007185]">tell us about a lower price?</span>
+                <span className="text-[#0F766E]">tell us about a lower price?</span>
               </span>
               <span className="material-symbols-outlined text-[15px]">expand_more</span>
             </button>
@@ -1084,7 +1084,7 @@ export const ProductDetailPage: React.FC = () => {
                   type="button"
                   onClick={() => setActiveImgIdx(idx)}
                   className={`w-14 h-14 rounded-lg overflow-hidden border-2 ${
-                    activeImgIdx === idx ? 'border-[#007185]' : 'border-transparent'
+                    activeImgIdx === idx ? 'border-[#0F766E]' : 'border-transparent'
                   }`}
                 >
                   <img src={g.src} alt="" className="w-full h-full object-cover" />

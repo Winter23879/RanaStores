@@ -171,7 +171,7 @@ export const HomePage: React.FC = () => {
                       <div className="flex flex-wrap items-center gap-4 pt-2">
                         <Link
                           to={`/catalog?cat=${encodeURIComponent(slide.categoryLink)}`}
-                          className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-amazon-yellow hover:bg-amazon-yellow-hover text-[#0F1111] font-body text-[15px] font-semibold shadow-md transition-transform hover:-translate-y-0.5"
+                          className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-amazon-yellow hover:bg-amazon-yellow-hover text-white font-body text-[15px] font-semibold shadow-md transition-transform hover:-translate-y-0.5"
                         >
                           <span>{slide.ctaText}</span>
                           <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
@@ -321,7 +321,7 @@ export const HomePage: React.FC = () => {
             </div>
             <Link
               to="/catalog"
-              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-white hover:bg-amazon-yellow text-[#0F1111] text-[13px] font-semibold shadow-sm transition-colors"
+              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-white hover:bg-amazon-yellow text-white text-[13px] font-semibold shadow-sm transition-colors"
             >
               <span>View All Deals</span>
               <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
@@ -355,7 +355,7 @@ export const HomePage: React.FC = () => {
                       {cat.priceFrom}
                     </span>
                   </div>
-                  <span className="w-6 h-6 rounded-full bg-white group-hover:bg-amazon-yellow text-[#0F1111] flex items-center justify-center shadow-sm transition-colors shrink-0">
+                  <span className="w-6 h-6 rounded-full bg-white group-hover:bg-amazon-yellow text-white flex items-center justify-center shadow-sm transition-colors shrink-0">
                     <span className="material-symbols-outlined text-[14px]">arrow_forward</span>
                   </span>
                 </div>
@@ -393,7 +393,7 @@ export const HomePage: React.FC = () => {
                   type="button"
                   onClick={() => dealsTrackRef.current?.scrollBy({ left: -320, behavior: 'smooth' })}
                   aria-label="Scroll deals left"
-                  className="w-9 h-9 rounded-full bg-[#F3F4F6] hover:bg-amazon-yellow text-[#0F1111] flex items-center justify-center transition-colors"
+                  className="w-9 h-9 rounded-full bg-[#F3F4F6] hover:bg-amazon-yellow text-white flex items-center justify-center transition-colors"
                 >
                   <span className="material-symbols-outlined text-[18px]">chevron_left</span>
                 </button>
@@ -401,7 +401,7 @@ export const HomePage: React.FC = () => {
                   type="button"
                   onClick={() => dealsTrackRef.current?.scrollBy({ left: 320, behavior: 'smooth' })}
                   aria-label="Scroll deals right"
-                  className="w-9 h-9 rounded-full bg-[#F3F4F6] hover:bg-amazon-yellow text-[#0F1111] flex items-center justify-center transition-colors"
+                  className="w-9 h-9 rounded-full bg-[#F3F4F6] hover:bg-amazon-yellow text-white flex items-center justify-center transition-colors"
                 >
                   <span className="material-symbols-outlined text-[18px]">chevron_right</span>
                 </button>
@@ -490,7 +490,7 @@ export const HomePage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => handleQuickAdd(product)}
-                        className="w-full py-2.5 px-4 rounded-full bg-amazon-yellow hover:bg-amazon-yellow-hover text-[#0F1111] font-body text-[13px] font-medium shadow-sm transition-colors"
+                        className="w-full py-2.5 px-4 rounded-full bg-amazon-yellow hover:bg-amazon-yellow-hover text-white font-body text-[13px] font-medium shadow-sm transition-colors"
                       >
                         {addedId === product.id ? '✓ Added to Enquiry' : 'Add to Enquiry'}
                       </button>
@@ -520,7 +520,7 @@ export const HomePage: React.FC = () => {
               <div className="flex flex-wrap gap-3">
                 <Link
                   to="/catalog?cat=Smartphones"
-                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#002046] hover:bg-[#00316b] text-white text-[13px] font-semibold shadow-sm transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#0F172A] hover:bg-[#00316b] text-white text-[13px] font-semibold shadow-sm transition-colors"
                 >
                   <span>Shop Smartphones</span>
                   <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
@@ -534,7 +534,7 @@ export const HomePage: React.FC = () => {
               </div>
             </div>
 
-            <div className="rounded-3xl bg-gradient-to-br from-[#002046] to-[#1B365D] text-white p-8 flex flex-col justify-between gap-5 shadow-sm">
+            <div className="rounded-3xl bg-gradient-to-br from-[#0F172A] to-[#1B365D] text-white p-8 flex flex-col justify-between gap-5 shadow-sm">
               <div className="flex flex-col gap-2">
                 <span className="px-3 py-1 rounded-full bg-white/15 w-fit text-[11px] font-bold uppercase tracking-wider text-festival-gold">
                   Gaming &amp; Home Upgrade
@@ -550,7 +550,7 @@ export const HomePage: React.FC = () => {
               <div className="flex flex-wrap gap-3">
                 <Link
                   to="/catalog?cat=Gaming%20%26%20Peripherals"
-                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-amazon-yellow hover:bg-amazon-yellow-hover text-[#0F1111] text-[13px] font-semibold shadow-sm transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-amazon-yellow hover:bg-amazon-yellow-hover text-white text-[13px] font-semibold shadow-sm transition-colors"
                 >
                   <span>Explore Gaming</span>
                   <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
@@ -673,12 +673,12 @@ export const HomePage: React.FC = () => {
                       <span className="font-semibold text-success">
                         In Stock ({product.stockCount} units)
                       </span>
-                      <span className="font-medium text-[#007185]">Enquire for Price</span>
+                      <span className="font-medium text-[#0F766E]">Enquire for Price</span>
                     </div>
                     <button
                       type="button"
                       onClick={() => handleQuickAdd(product)}
-                      className="w-full py-2.5 px-4 rounded-full bg-amazon-yellow hover:bg-amazon-yellow-hover text-[#0F1111] font-body text-[13px] font-medium shadow-sm transition-colors"
+                      className="w-full py-2.5 px-4 rounded-full bg-amazon-yellow hover:bg-amazon-yellow-hover text-white font-body text-[13px] font-medium shadow-sm transition-colors"
                     >
                       {addedId === product.id ? '✓ Added to Enquiry' : 'Add to Enquiry'}
                     </button>
@@ -705,7 +705,7 @@ export const HomePage: React.FC = () => {
                 <Link
                   key={brand}
                   to={`/catalog?q=${encodeURIComponent(brand)}`}
-                  className="px-5 py-2.5 rounded-full bg-[#F5F6F8] hover:bg-amazon-yellow text-[#0F1111] font-headline text-[13px] font-bold transition-colors"
+                  className="px-5 py-2.5 rounded-full bg-[#F5F6F8] hover:bg-amazon-yellow text-white font-headline text-[13px] font-bold transition-colors"
                 >
                   {brand}
                 </Link>

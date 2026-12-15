@@ -24,7 +24,7 @@ export const OrdersPage: React.FC = () => {
           </div>
           <Link
             to="/catalog"
-            className="px-6 py-2.5 rounded-full bg-amazon-yellow hover:bg-amazon-yellow-hover text-[#0F1111] text-[13px] font-semibold"
+            className="px-6 py-2.5 rounded-full bg-amazon-yellow hover:bg-amazon-yellow-hover text-white text-[13px] font-semibold"
           >
             Shop Today&apos;s Deals
           </Link>
@@ -44,7 +44,7 @@ export const OrdersPage: React.FC = () => {
                   </div>
                   <div>
                     <div className="text-[11px] uppercase text-gray-500">Pricing</div>
-                    <div className="font-semibold text-[#007185]">Store Quote</div>
+                    <div className="font-semibold text-[#0F766E]">Store Quote</div>
                   </div>
                   <div>
                     <div className="text-[11px] uppercase text-gray-500">Payment</div>
@@ -124,7 +124,7 @@ export const OrdersPage: React.FC = () => {
                         </div>
                         <Link
                           to={`/product/${prod.slug}`}
-                          className="px-5 py-2 rounded-full bg-amazon-yellow hover:bg-amazon-yellow-hover text-[#0F1111] text-[12px] font-semibold shrink-0"
+                          className="px-5 py-2 rounded-full bg-amazon-yellow hover:bg-amazon-yellow-hover text-white text-[12px] font-semibold shrink-0"
                         >
                           Buy it again
                         </Link>
@@ -176,7 +176,7 @@ export const OrdersPage: React.FC = () => {
             <div className="bg-[#F7F7F7] rounded-xl p-4 text-[13px] space-y-2">
               <div className="flex justify-between">
                 <span>Pricing Mode</span>
-                <span className="font-semibold text-[#007185]">Store Quote / GST Invoice</span>
+                <span className="font-semibold text-[#0F766E]">Store Quote / GST Invoice</span>
               </div>
               <div className="flex justify-between pt-2 border-t border-gray-200 font-bold text-[15px]">
                 <span>Items</span>
@@ -186,7 +186,7 @@ export const OrdersPage: React.FC = () => {
             <button
               type="button"
               onClick={() => window.print()}
-              className="w-full py-2.5 rounded-full bg-amazon-yellow hover:bg-amazon-yellow-hover text-[#0F1111] font-semibold text-[13px]"
+              className="w-full py-2.5 rounded-full bg-amazon-yellow hover:bg-amazon-yellow-hover text-white font-semibold text-[13px]"
             >
               Print / Save PDF Invoice
             </button>

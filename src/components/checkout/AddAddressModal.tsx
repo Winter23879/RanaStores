@@ -141,7 +141,7 @@ export const AddAddressModal: React.FC<AddAddressModalProps> = ({ open, onClose,
             <select
               value={country}
               onChange={(e) => setCountry(e.target.value)}
-              className="rounded-[6px] border border-[#888C8C] bg-[#F0F2F2] px-3 py-2 text-[13px] focus:border-[#007185] focus:outline-none"
+              className="rounded-[6px] border border-[#888C8C] bg-[#F0F2F2] px-3 py-2 text-[13px] focus:border-[#0F766E] focus:outline-none"
             >
               <option value="India">India</option>
             </select>
@@ -153,7 +153,7 @@ export const AddAddressModal: React.FC<AddAddressModalProps> = ({ open, onClose,
               type="text"
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
-              className="rounded-[6px] border border-[#888C8C] px-3 py-1.5 text-[13px] focus:border-[#007185] focus:outline-none"
+              className="rounded-[6px] border border-[#888C8C] px-3 py-1.5 text-[13px] focus:border-[#0F766E] focus:outline-none"
             />
           </label>
 
@@ -163,7 +163,7 @@ export const AddAddressModal: React.FC<AddAddressModalProps> = ({ open, onClose,
               type="tel"
               value={mobile}
               onChange={(e) => setMobile(e.target.value)}
-              className="rounded-[6px] border border-[#888C8C] px-3 py-1.5 text-[13px] focus:border-[#007185] focus:outline-none"
+              className="rounded-[6px] border border-[#888C8C] px-3 py-1.5 text-[13px] focus:border-[#0F766E] focus:outline-none"
             />
             <span className="text-[11px] text-[#565959]">May be used to assist delivery</span>
           </label>
@@ -176,7 +176,7 @@ export const AddAddressModal: React.FC<AddAddressModalProps> = ({ open, onClose,
               value={pincode}
               onChange={(e) => setPincode(e.target.value.replace(/\D/g, ''))}
               placeholder="6 digits [0-9] PIN code"
-              className="rounded-[6px] border border-[#888C8C] px-3 py-1.5 text-[13px] placeholder:text-[#767676] focus:border-[#007185] focus:outline-none"
+              className="rounded-[6px] border border-[#888C8C] px-3 py-1.5 text-[13px] placeholder:text-[#767676] focus:border-[#0F766E] focus:outline-none"
             />
           </label>
 
@@ -186,7 +186,7 @@ export const AddAddressModal: React.FC<AddAddressModalProps> = ({ open, onClose,
               type="text"
               value={flat}
               onChange={(e) => setFlat(e.target.value)}
-              className="rounded-[6px] border border-[#888C8C] px-3 py-1.5 text-[13px] focus:border-[#007185] focus:outline-none"
+              className="rounded-[6px] border border-[#888C8C] px-3 py-1.5 text-[13px] focus:border-[#0F766E] focus:outline-none"
             />
           </label>
 
@@ -196,7 +196,7 @@ export const AddAddressModal: React.FC<AddAddressModalProps> = ({ open, onClose,
               type="text"
               value={area}
               onChange={(e) => setArea(e.target.value)}
-              className="rounded-[6px] border border-[#888C8C] px-3 py-1.5 text-[13px] focus:border-[#007185] focus:outline-none"
+              className="rounded-[6px] border border-[#888C8C] px-3 py-1.5 text-[13px] focus:border-[#0F766E] focus:outline-none"
             />
           </label>
 
@@ -207,7 +207,7 @@ export const AddAddressModal: React.FC<AddAddressModalProps> = ({ open, onClose,
               value={landmark}
               onChange={(e) => setLandmark(e.target.value)}
               placeholder="E.g. near apollo hospital"
-              className="rounded-[6px] border border-[#888C8C] px-3 py-1.5 text-[13px] placeholder:text-[#767676] focus:border-[#007185] focus:outline-none"
+              className="rounded-[6px] border border-[#888C8C] px-3 py-1.5 text-[13px] placeholder:text-[#767676] focus:border-[#0F766E] focus:outline-none"
             />
           </label>
 
@@ -218,7 +218,7 @@ export const AddAddressModal: React.FC<AddAddressModalProps> = ({ open, onClose,
                 type="text"
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
-                className="rounded-[6px] border border-[#888C8C] px-3 py-1.5 text-[13px] focus:border-[#007185] focus:outline-none"
+                className="rounded-[6px] border border-[#888C8C] px-3 py-1.5 text-[13px] focus:border-[#0F766E] focus:outline-none"
               />
             </label>
 
@@ -227,7 +227,7 @@ export const AddAddressModal: React.FC<AddAddressModalProps> = ({ open, onClose,
               <select
                 value={state}
                 onChange={(e) => setState(e.target.value)}
-                className="rounded-[6px] border border-[#888C8C] bg-[#F0F2F2] px-3 py-1.5 text-[13px] focus:border-[#007185] focus:outline-none"
+                className="rounded-[6px] border border-[#888C8C] bg-[#F0F2F2] px-3 py-1.5 text-[13px] focus:border-[#0F766E] focus:outline-none"
               >
                 <option value="">Choose a state</option>
                 {INDIAN_STATES.map((st) => (
@@ -244,7 +244,7 @@ export const AddAddressModal: React.FC<AddAddressModalProps> = ({ open, onClose,
               type="checkbox"
               checked={isDefault}
               onChange={(e) => setIsDefault(e.target.checked)}
-              className="w-4 h-4 rounded-[3px] border-[#888C8C] text-[#007185]"
+              className="w-4 h-4 rounded-[3px] border-[#888C8C] text-[#0F766E]"
             />
             <span>Make this my default address</span>
           </label>
@@ -254,7 +254,7 @@ export const AddAddressModal: React.FC<AddAddressModalProps> = ({ open, onClose,
             <button
               type="button"
               onClick={() => setShowInstructions((v) => !v)}
-              className="inline-flex items-center gap-1 text-[#007185] hover:text-[#C7511F] hover:underline w-fit text-[13px]"
+              className="inline-flex items-center gap-1 text-[#0F766E] hover:text-[#C7511F] hover:underline w-fit text-[13px]"
             >
               <span>Add preferences, notes, access codes and more</span>
               <span className="material-symbols-outlined text-[16px]">
@@ -275,7 +275,7 @@ export const AddAddressModal: React.FC<AddAddressModalProps> = ({ open, onClose,
           <div className="pt-2">
             <button
               type="submit"
-              className="px-6 py-2 rounded-full bg-[#FFD814] hover:bg-[#F7CA00] text-[#0F1111] font-medium text-[13px] shadow-2xs border border-[#FCD200]"
+              className="px-6 py-2 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-medium text-[13px] shadow-2xs border border-[#1D4ED8]"
             >
               Use this address
             </button>

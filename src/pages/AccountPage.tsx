@@ -82,7 +82,7 @@ export const AccountPage: React.FC = () => {
       <main className="flex-1 max-w-[1320px] w-full mx-auto px-page-margin py-8 flex flex-col gap-6">
         {!user ? (
           <div className="bg-white rounded-3xl p-10 text-center max-w-lg mx-auto shadow-sm border border-gray-100 flex flex-col items-center gap-4 my-6">
-            <div className="w-16 h-16 rounded-2xl bg-[#EEF3FA] text-[#002046] flex items-center justify-center">
+            <div className="w-16 h-16 rounded-2xl bg-[#EEF3FA] text-[#0F172A] flex items-center justify-center">
               <span className="material-symbols-outlined text-[36px]">account_circle</span>
             </div>
             <h1 className="font-headline text-[24px] font-bold">Customer Login &amp; Dashboard</h1>
@@ -94,7 +94,7 @@ export const AccountPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setAuthModalOpen(true, 'login')}
-                className="px-7 py-2.5 rounded-full bg-[#FFD814] hover:bg-[#F7CA00] text-[#0F1111] font-semibold text-[13px] border border-[#FCD200]"
+                className="px-7 py-2.5 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-[13px] border border-[#1D4ED8]"
               >
                 Sign In
               </button>
@@ -112,7 +112,7 @@ export const AccountPage: React.FC = () => {
             {/* Left Sidebar */}
             <aside className="lg:col-span-3 bg-white rounded-2xl shadow-sm border border-gray-100 p-4 flex flex-col gap-4 lg:sticky lg:top-28">
               <div className="flex items-center gap-3 pb-3 border-b border-gray-100">
-                <div className="w-11 h-11 rounded-full bg-[#002046] text-white font-headline font-bold text-[18px] flex items-center justify-center shrink-0">
+                <div className="w-11 h-11 rounded-full bg-[#0F172A] text-white font-headline font-bold text-[18px] flex items-center justify-center shrink-0">
                   {user.name.charAt(0).toUpperCase()}
                 </div>
                 <div className="min-w-0">
@@ -131,7 +131,7 @@ export const AccountPage: React.FC = () => {
                       onClick={() => setActiveTab(item.id)}
                       className={`flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl text-[13px] font-medium whitespace-nowrap transition-colors ${
                         active
-                          ? 'bg-[#002046] text-white font-semibold'
+                          ? 'bg-[#0F172A] text-white font-semibold'
                           : 'text-[#0F1111] hover:bg-[#F5F6F8]'
                       }`}
                     >
@@ -179,7 +179,7 @@ export const AccountPage: React.FC = () => {
                     </div>
                     <Link
                       to="/catalog"
-                      className="px-5 py-2.5 rounded-full bg-[#FFD814] hover:bg-[#F7CA00] text-[#0F1111] font-semibold text-[13px] border border-[#FCD200]"
+                      className="px-5 py-2.5 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-[13px] border border-[#1D4ED8]"
                     >
                       Browse Store Catalog
                     </Link>
@@ -193,7 +193,7 @@ export const AccountPage: React.FC = () => {
                       className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 text-left hover:shadow-md transition-shadow"
                     >
                       <div className="text-[12px] text-gray-500">Orders &amp; Bookings</div>
-                      <div className="font-headline text-[28px] font-bold text-[#002046] mt-1">
+                      <div className="font-headline text-[28px] font-bold text-[#0F172A] mt-1">
                         {orders.length}
                       </div>
                     </button>
@@ -213,7 +213,7 @@ export const AccountPage: React.FC = () => {
                       className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 text-left hover:shadow-md transition-shadow"
                     >
                       <div className="text-[12px] text-gray-500">Saved Addresses</div>
-                      <div className="font-headline text-[28px] font-bold text-[#007185] mt-1">
+                      <div className="font-headline text-[28px] font-bold text-[#0F766E] mt-1">
                         {savedAddresses.length}
                       </div>
                     </button>
@@ -236,7 +236,7 @@ export const AccountPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setActiveTab('orders')}
-                        className="text-[12px] font-semibold text-[#007185] hover:underline"
+                        className="text-[12px] font-semibold text-[#0F766E] hover:underline"
                       >
                         View all →
                       </button>
@@ -316,7 +316,7 @@ export const AccountPage: React.FC = () => {
                     </h2>
                     <Link
                       to="/orders"
-                      className="text-[12px] font-semibold text-[#007185] hover:underline"
+                      className="text-[12px] font-semibold text-[#0F766E] hover:underline"
                     >
                       Open Full Invoices Page →
                     </Link>
@@ -427,7 +427,7 @@ export const AccountPage: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => addToCart(p)}
-                              className="flex-1 py-1.5 rounded-full bg-[#FFD814] hover:bg-[#F7CA00] text-[12px] font-semibold"
+                              className="flex-1 py-1.5 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-[12px] font-semibold"
                             >
                               Add to Enquiry
                             </button>
@@ -454,7 +454,7 @@ export const AccountPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setShowAddrModal(true)}
-                      className="px-4 py-1.5 rounded-full bg-[#FFD814] hover:bg-[#F7CA00] text-[12px] font-semibold"
+                      className="px-4 py-1.5 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-[12px] font-semibold"
                     >
                       + Add Address
                     </button>
@@ -469,7 +469,7 @@ export const AccountPage: React.FC = () => {
                           <div className="font-bold">
                             {addr.fullName}{' '}
                             {addr.isDefault && (
-                              <span className="ml-1 text-[10px] px-2 py-0.5 rounded-full bg-[#EEF3FA] text-[#002046]">
+                              <span className="ml-1 text-[10px] px-2 py-0.5 rounded-full bg-[#EEF3FA] text-[#0F172A]">
                                 Default
                               </span>
                             )}
@@ -504,7 +504,7 @@ export const AccountPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setShowCardModal(true)}
-                      className="px-4 py-1.5 rounded-full bg-[#FFD814] hover:bg-[#F7CA00] text-[12px] font-semibold"
+                      className="px-4 py-1.5 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-[12px] font-semibold"
                     >
                       + Add Card
                     </button>
@@ -577,7 +577,7 @@ export const AccountPage: React.FC = () => {
                     <div className="sm:col-span-2 flex items-center gap-3">
                       <button
                         type="submit"
-                        className="px-6 py-2 rounded-full bg-[#FFD814] hover:bg-[#F7CA00] font-semibold text-[13px]"
+                        className="px-6 py-2 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] font-semibold text-[13px]"
                       >
                         Save Profile
                       </button>

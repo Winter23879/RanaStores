@@ -51,7 +51,7 @@ export const CartPage: React.FC = () => {
             </p>
             <Link
               to="/catalog"
-              className="px-7 py-3 rounded-full bg-amazon-yellow hover:bg-amazon-yellow-hover text-[#0F1111] text-[14px] font-semibold shadow-sm"
+              className="px-7 py-3 rounded-full bg-amazon-yellow hover:bg-amazon-yellow-hover text-white text-[14px] font-semibold shadow-sm"
             >
               Browse Today&apos;s Deals
             </Link>
@@ -139,7 +139,7 @@ export const CartPage: React.FC = () => {
                     </div>
 
                     <div className="sm:col-span-3 flex flex-col sm:items-end gap-0.5">
-                      <span className="font-headline text-[15px] font-bold text-[#007185]">
+                      <span className="font-headline text-[15px] font-bold text-[#0F766E]">
                         Price on Request
                       </span>
                       <span className="text-[12px] font-semibold text-success">
@@ -166,7 +166,7 @@ export const CartPage: React.FC = () => {
                 </div>
                 <div className="flex items-center justify-between">
                   <dt className="text-gray-500">Store Pricing</dt>
-                  <dd className="font-semibold text-[#007185] text-[13px]">Quote on Request</dd>
+                  <dd className="font-semibold text-[#0F766E] text-[13px]">Quote on Request</dd>
                 </div>
                 <div className="flex items-center justify-between">
                   <dt className="text-gray-500">Delivery &amp; Installation</dt>
@@ -177,7 +177,7 @@ export const CartPage: React.FC = () => {
               <button
                 type="button"
                 onClick={handleCheckout}
-                className="w-full py-3.5 px-6 rounded-full bg-amazon-yellow hover:bg-amazon-yellow-hover text-[#0F1111] font-body text-[15px] font-medium shadow-sm transition-colors"
+                className="w-full py-3.5 px-6 rounded-full bg-amazon-yellow hover:bg-amazon-yellow-hover text-white font-body text-[15px] font-medium shadow-sm transition-colors"
               >
                 Proceed to Store Enquiry / Booking
               </button>

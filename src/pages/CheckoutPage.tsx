@@ -266,14 +266,14 @@ export const CheckoutPage: React.FC = () => {
               </div>
               <div>
                 <strong>Pricing:</strong>{' '}
-                <span className="font-semibold text-[#007185]">Store Quote Confirmed</span>
+                <span className="font-semibold text-[#0F766E]">Store Quote Confirmed</span>
               </div>
             </div>
 
             <div className="flex flex-wrap gap-3 pt-2">
               <Link
                 to="/orders"
-                className="px-6 py-2.5 rounded-full bg-[#FFD814] hover:bg-[#F7CA00] text-[#0F1111] font-medium text-[13px] border border-[#FCD200]"
+                className="px-6 py-2.5 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-medium text-[13px] border border-[#1D4ED8]"
               >
                 View Order &amp; GST Invoice
               </Link>
@@ -293,7 +293,7 @@ export const CheckoutPage: React.FC = () => {
             <h1 className="font-headline text-[20px] font-bold">No items in checkout</h1>
             <Link
               to="/catalog"
-              className="px-6 py-2 rounded-full bg-[#FFD814] hover:bg-[#F7CA00] text-[#0F1111] text-[13px] font-medium"
+              className="px-6 py-2 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-[13px] font-medium"
             >
               Browse Today&apos;s Big Deals
             </Link>
@@ -315,7 +315,7 @@ export const CheckoutPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setShowInstructionsBox((v) => !v)}
-                      className="text-[12px] text-[#007185] hover:text-[#C7511F] hover:underline w-fit mt-0.5"
+                      className="text-[12px] text-[#0F766E] hover:text-[#C7511F] hover:underline w-fit mt-0.5"
                     >
                       {activeAddress.instructions
                         ? `Delivery note: "${activeAddress.instructions}" (Edit)`
@@ -326,7 +326,7 @@ export const CheckoutPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setEditingAddress((v) => !v)}
-                    className="text-[13px] text-[#007185] hover:text-[#C7511F] hover:underline shrink-0"
+                    className="text-[13px] text-[#0F766E] hover:text-[#C7511F] hover:underline shrink-0"
                   >
                     {editingAddress ? 'Close' : 'Change'}
                   </button>
@@ -351,7 +351,7 @@ export const CheckoutPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setShowInstructionsBox(false)}
-                      className="px-4 py-1.5 rounded-full bg-[#FFD814] hover:bg-[#F7CA00] text-[12px] font-medium"
+                      className="px-4 py-1.5 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-[12px] font-medium"
                     >
                       Save
                     </button>
@@ -391,7 +391,7 @@ export const CheckoutPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setShowAddAddressModal(true)}
-                        className="inline-flex items-center gap-1 text-[13px] font-medium text-[#007185] hover:text-[#C7511F] hover:underline"
+                        className="inline-flex items-center gap-1 text-[13px] font-medium text-[#0F766E] hover:text-[#C7511F] hover:underline"
                       >
                         <span className="material-symbols-outlined text-[18px]">add</span>
                         <span>Add a new delivery address</span>
@@ -399,7 +399,7 @@ export const CheckoutPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setEditingAddress(false)}
-                        className="px-5 py-1.5 rounded-full bg-[#FFD814] hover:bg-[#F7CA00] text-[12px] font-medium border border-[#FCD200]"
+                        className="px-5 py-1.5 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-[12px] font-medium border border-[#1D4ED8]"
                       >
                         Deliver to this address
                       </button>
@@ -419,7 +419,7 @@ export const CheckoutPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setShowPromoBox((v) => !v)}
-                      className="text-[12px] text-[#007185] hover:text-[#C7511F] hover:underline w-fit mt-0.5"
+                      className="text-[12px] text-[#0F766E] hover:text-[#C7511F] hover:underline w-fit mt-0.5"
                     >
                       Use a gift card, voucher or promo code
                     </button>
@@ -428,7 +428,7 @@ export const CheckoutPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setEditingPayment((v) => !v)}
-                    className="text-[13px] text-[#007185] hover:text-[#C7511F] hover:underline shrink-0"
+                    className="text-[13px] text-[#0F766E] hover:text-[#C7511F] hover:underline shrink-0"
                   >
                     {editingPayment ? 'Close' : 'Change'}
                   </button>
@@ -515,7 +515,7 @@ export const CheckoutPage: React.FC = () => {
                                   : 'Enter a valid UPI ID'
                               )
                             }
-                            className="px-4 py-1.5 rounded-full bg-[#FFD814] hover:bg-[#F7CA00] text-[12px] font-medium"
+                            className="px-4 py-1.5 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-[12px] font-medium"
                           >
                             Verify
                           </button>
@@ -575,7 +575,7 @@ export const CheckoutPage: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => setShowAddCardModal(true)}
-                          className="inline-flex items-center gap-1 text-[12px] font-medium text-[#007185] hover:text-[#C7511F] hover:underline w-fit"
+                          className="inline-flex items-center gap-1 text-[12px] font-medium text-[#0F766E] hover:text-[#C7511F] hover:underline w-fit"
                         >
                           <span className="material-symbols-outlined text-[16px]">add_card</span>
                           <span>Add a new credit or debit card</span>
@@ -601,7 +601,7 @@ export const CheckoutPage: React.FC = () => {
                           />
                           <span>EMI (No-Cost Credit Card &amp; Bajaj Finserv)</span>
                         </span>
-                        <span className="font-mono text-[12px] text-[#007185]">
+                        <span className="font-mono text-[12px] text-[#0F766E]">
                           Available in Store
                         </span>
                       </label>
@@ -614,7 +614,7 @@ export const CheckoutPage: React.FC = () => {
                               onClick={() => setEmiMonths(m)}
                               className={`px-3 py-1.5 rounded-[6px] border text-[12px] ${
                                 emiMonths === m
-                                  ? 'border-[#007185] bg-white font-bold'
+                                  ? 'border-[#0F766E] bg-white font-bold'
                                   : 'border-[#D5D9D9] bg-white'
                               }`}
                             >
@@ -646,7 +646,7 @@ export const CheckoutPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setEditingPayment(false)}
-                        className="px-5 py-1.5 rounded-full bg-[#FFD814] hover:bg-[#F7CA00] text-[12px] font-medium border border-[#FCD200]"
+                        className="px-5 py-1.5 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-[12px] font-medium border border-[#1D4ED8]"
                       >
                         Use this payment method
                       </button>
@@ -666,7 +666,7 @@ export const CheckoutPage: React.FC = () => {
                       type="checkbox"
                       checked={gstEnabled}
                       onChange={(e) => setGstEnabled(e.target.checked)}
-                      className="rounded text-[#007185]"
+                      className="rounded text-[#0F766E]"
                     />
                     <span>Include GST Input Tax Invoice</span>
                   </label>
@@ -705,7 +705,7 @@ export const CheckoutPage: React.FC = () => {
                               {product.title}
                             </Link>
                             <div className="flex items-center gap-2">
-                              <span className="font-bold text-[13px] text-[#007185]">
+                              <span className="font-bold text-[13px] text-[#0F766E]">
                                 Price on Request
                               </span>
                               <span className="text-[11px] font-semibold text-success">
@@ -714,11 +714,11 @@ export const CheckoutPage: React.FC = () => {
                             </div>
                             <span className="text-[11px] text-[#565959]">
                               Ships from Rana Stores Warehouse · Sold by{' '}
-                              <span className="text-[#007185]">{product.seller}</span>
+                              <span className="text-[#0F766E]">{product.seller}</span>
                             </span>
 
                             <div className="pt-1.5 flex items-center gap-3">
-                              <div className="w-[116px] h-7 rounded-full border-2 border-[#FFD814] bg-white flex items-center justify-between px-2">
+                              <div className="w-[116px] h-7 rounded-full border-2 border-[#2563EB] bg-white flex items-center justify-between px-2">
                                 <button
                                   type="button"
                                   onClick={() => handleStepItemQty(item.key, -1)}
@@ -736,7 +736,7 @@ export const CheckoutPage: React.FC = () => {
                                   type="button"
                                   onClick={() => handleStepItemQty(item.key, 1)}
                                   aria-label="Increase quantity"
-                                  className="flex items-center justify-center text-[#0F1111] hover:text-[#007185]"
+                                  className="flex items-center justify-center text-[#0F1111] hover:text-[#0F766E]"
                                 >
                                   <span className="material-symbols-outlined text-[15px]">add</span>
                                 </button>
@@ -763,7 +763,7 @@ export const CheckoutPage: React.FC = () => {
                           className="mt-1"
                         />
                         <span>
-                          <strong className="text-[#007185]">Tomorrow, 10 AM – 2 PM</strong>
+                          <strong className="text-[#0F766E]">Tomorrow, 10 AM – 2 PM</strong>
                           <div className="text-[11px] text-[#565959]">
                             Rana Express + Free Technician Install
                           </div>
@@ -799,7 +799,7 @@ export const CheckoutPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={handlePrimaryPayClick}
-                  className="px-8 py-2.5 rounded-full bg-[#FFD814] hover:bg-[#F7CA00] text-[#0F1111] font-medium text-[14px] border border-[#FCD200] shadow-2xs shrink-0"
+                  className="px-8 py-2.5 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-medium text-[14px] border border-[#1D4ED8] shadow-2xs shrink-0"
                 >
                   {ctaButtonText}
                 </button>
@@ -809,8 +809,8 @@ export const CheckoutPage: React.FC = () => {
                   </span>
                   <span className="text-[11px] text-[#565959]">
                     By placing your order, you agree to Rana Stores&apos;{' '}
-                    <span className="text-[#007185]">privacy notice</span> and{' '}
-                    <span className="text-[#007185]">conditions of use</span>.
+                    <span className="text-[#0F766E]">privacy notice</span> and{' '}
+                    <span className="text-[#0F766E]">conditions of use</span>.
                   </span>
                 </div>
               </section>
@@ -818,8 +818,8 @@ export const CheckoutPage: React.FC = () => {
               {/* 5. Fine Print Box */}
               <section className="bg-white rounded-[4px] border border-[#D5D9D9] p-4 text-[11px] text-[#565959] leading-relaxed">
                 <p>
-                  Need help? Check our <span className="text-[#007185]">help pages</span> or{' '}
-                  <span className="text-[#007185]">contact us 24x7</span> (1800-202-7262).
+                  Need help? Check our <span className="text-[#0F766E]">help pages</span> or{' '}
+                  <span className="text-[#0F766E]">contact us 24x7</span> (1800-202-7262).
                 </p>
                 <p className="mt-1.5">
                   When your order is placed, we&apos;ll send an order confirmation &amp; GST invoice.
@@ -835,15 +835,15 @@ export const CheckoutPage: React.FC = () => {
               <button
                 type="button"
                 onClick={handlePrimaryPayClick}
-                className="w-full py-2.5 px-4 rounded-full bg-[#FFD814] hover:bg-[#F7CA00] text-[#0F1111] font-medium text-[13px] border border-[#FCD200] shadow-2xs"
+                className="w-full py-2.5 px-4 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-medium text-[13px] border border-[#1D4ED8] shadow-2xs"
               >
                 {ctaButtonText}
               </button>
 
               <p className="text-[11px] text-[#565959] text-center leading-snug pb-3 border-b border-[#E7E7E7]">
                 By placing your order, you agree to Rana Stores&apos;{' '}
-                <span className="text-[#007185]">privacy notice</span> and{' '}
-                <span className="text-[#007185]">conditions of use</span>.
+                <span className="text-[#0F766E]">privacy notice</span> and{' '}
+                <span className="text-[#0F766E]">conditions of use</span>.
               </p>
 
               <dl className="flex flex-col gap-1.5 text-[12px] text-[#0F1111]">
@@ -857,19 +857,19 @@ export const CheckoutPage: React.FC = () => {
                 </div>
                 <div className="flex justify-between">
                   <dt>Store Pricing:</dt>
-                  <dd className="font-semibold text-[#007185]">Quote on Request</dd>
+                  <dd className="font-semibold text-[#0F766E]">Quote on Request</dd>
                 </div>
               </dl>
 
               <div className="pt-2.5 border-t border-[#E7E7E7] flex items-center justify-between">
                 <span className="text-[15px] font-bold text-[#0F1111]">Booking Type:</span>
-                <span className="text-[15px] font-bold text-[#007185]">
+                <span className="text-[15px] font-bold text-[#0F766E]">
                   Store Enquiry / Quote
                 </span>
               </div>
 
               <div className="pt-2 border-t border-[#E7E7E7] flex items-center justify-between text-[11px] text-[#565959]">
-                <span className="font-bold text-[#007185]">✔ Rana Assured</span>
+                <span className="font-bold text-[#0F766E]">✔ Rana Assured</span>
                 <span>💎 {Math.round(orderTotal / 50)} pts earned</span>
               </div>
             </aside>
@@ -914,7 +914,7 @@ export const CheckoutPage: React.FC = () => {
               <span className="material-symbols-outlined text-[120px] text-[#0F1111]">
                 qr_code_2
               </span>
-              <span className="font-mono text-[13px] font-bold text-[#007185]">
+              <span className="font-mono text-[13px] font-bold text-[#0F766E]">
                 Confirm Store Booking ({activeItems.reduce((s, i) => s + i.quantity, 0)} item(s))
               </span>
               <span className="text-[11px] text-[#565959]">
@@ -924,7 +924,7 @@ export const CheckoutPage: React.FC = () => {
             <button
               type="button"
               onClick={finalizeOrder}
-              className="w-full py-2.5 rounded-full bg-[#FFD814] hover:bg-[#F7CA00] text-[#0F1111] font-medium text-[13px] border border-[#FCD200]"
+              className="w-full py-2.5 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-medium text-[13px] border border-[#1D4ED8]"
             >
               Confirm UPI Payment
             </button>
