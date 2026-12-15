@@ -313,40 +313,40 @@ export const Header: React.FC = () => {
               Air Conditioners
             </Link>
             <Link
-              to="/catalog?cat=Refrigerators"
+              to="/catalog?cat=Refrigerators%20%26%20Freezers"
               className="font-body text-[13px] text-white/90 hover:text-festival-gold whitespace-nowrap"
             >
               Refrigerators
             </Link>
             <Link
-              to="/catalog?cat=Smart%20TVs"
+              to="/catalog?cat=Washing%20Machines"
+              className="font-body text-[13px] text-white/90 hover:text-festival-gold whitespace-nowrap"
+            >
+              Washing Machines
+            </Link>
+            <Link
+              to="/catalog?cat=LED%20%26%20Smart%20TVs"
               className="font-body text-[13px] text-white/90 hover:text-festival-gold whitespace-nowrap"
             >
               Smart TVs
             </Link>
             <Link
-              to="/catalog?cat=Smartphones"
+              to="/catalog?cat=Fans"
               className="font-body text-[13px] text-white/90 hover:text-festival-gold whitespace-nowrap"
             >
-              Smartphones
+              Fans
             </Link>
             <Link
-              to="/catalog?cat=Laptops%20%26%20Tablets"
+              to="/catalog?cat=Air%20Coolers"
               className="font-body text-[13px] text-white/90 hover:text-festival-gold whitespace-nowrap"
             >
-              Laptops &amp; Tablets
+              Air Coolers
             </Link>
             <Link
-              to="/catalog?cat=Kitchen%20Appliances"
+              to="/catalog?cat=Gas%20Stoves%20%26%20Cooktops"
               className="font-body text-[13px] text-white/90 hover:text-festival-gold whitespace-nowrap"
             >
-              Kitchen Appliances
-            </Link>
-            <Link
-              to="/catalog?cat=Gaming%20%26%20Peripherals"
-              className="font-body text-[13px] text-white/90 hover:text-festival-gold whitespace-nowrap"
-            >
-              Gaming
+              Gas Stoves &amp; Chimneys
             </Link>
             <Link
               to="/orders"

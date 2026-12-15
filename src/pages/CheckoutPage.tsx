@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { FALLBACK_IMAGE, formatINR } from '../data/products';
+import { FALLBACK_IMAGE } from '../data/products';
 import { OrderRecord, useStore } from '../context/StoreContext';
 import { AddAddressModal, SavedAddress } from '../components/checkout/AddAddressModal';
 import { AddCardModal, SavedCard } from '../components/checkout/AddCardModal';
@@ -204,9 +204,9 @@ export const CheckoutPage: React.FC = () => {
       : payMethod === 'upi-id'
         ? upiStatus
         : payMethod === 'card'
-          ? `${activeCard?.nickname} · Expires ${activeCard?.expiryMonth}/${activeCard?.expiryYear} · ₹3,000 HDFC cashback applied`
+          ? `${activeCard?.nickname} · Expires ${activeCard?.expiryMonth}/${activeCard?.expiryYear}`
           : payMethod === 'emi'
-            ? `${formatINR(Math.round(orderTotal / emiMonths))}/month · ₹3,000 instant bank discount`
+            ? `No-Cost EMI (${emiMonths} Months) — Store Quote`
             : 'Pay via UPI QR or cash when our partner delivers your sealed unit.';
 
   return (
@@ -265,8 +265,8 @@ export const CheckoutPage: React.FC = () => {
                 <strong>Delivery &amp; Installation Slot:</strong> {confirmedOrder.installSlot}
               </div>
               <div>
-                <strong>Total Paid:</strong>{' '}
-                <span className="font-mono font-bold">{formatINR(confirmedOrder.totalPaid)}</span>
+                <strong>Pricing:</strong>{' '}
+                <span className="font-semibold text-[#007185]">Store Quote Confirmed</span>
               </div>
             </div>
 
@@ -602,7 +602,7 @@ export const CheckoutPage: React.FC = () => {
                           <span>EMI (No-Cost Credit Card &amp; Bajaj Finserv)</span>
                         </span>
                         <span className="font-mono text-[12px] text-[#007185]">
-                          From {formatINR(Math.round(orderTotal / 12))}/mo
+                          Available in Store
                         </span>
                       </label>
                       {payMethod === 'emi' && (
@@ -618,7 +618,7 @@ export const CheckoutPage: React.FC = () => {
                                   : 'border-[#D5D9D9] bg-white'
                               }`}
                             >
-                              {m}m · {formatINR(Math.round(orderTotal / m))}/mo
+                              {m} Months No-Cost EMI
                             </button>
                           ))}
                         </div>
@@ -704,24 +704,14 @@ export const CheckoutPage: React.FC = () => {
                             >
                               {product.title}
                             </Link>
-                            <div className="flex items-baseline gap-2">
-                              {product.discountPct > 0 && (
-                                <span className="text-deal-red font-bold text-[13px]">
-                                  -{product.discountPct}%
-                                </span>
-                              )}
-                              <span className="font-bold text-[16px] text-[#0F1111] tabular-nums">
-                                {formatINR(item.unitPrice)}
+                            <div className="flex items-center gap-2">
+                              <span className="font-bold text-[13px] text-[#007185]">
+                                Price on Request
+                              </span>
+                              <span className="text-[11px] font-semibold text-success">
+                                · In Stock ({product.stockCount})
                               </span>
                             </div>
-                            {item.unitMrp > item.unitPrice && (
-                              <span className="text-[11px] text-[#565959]">
-                                M.R.P.:{' '}
-                                <span className="line-through tabular-nums">
-                                  {formatINR(item.unitMrp)}
-                                </span>
-                              </span>
-                            )}
                             <span className="text-[11px] text-[#565959]">
                               Ships from Rana Stores Warehouse · Sold by{' '}
                               <span className="text-[#007185]">{product.seller}</span>
@@ -814,8 +804,8 @@ export const CheckoutPage: React.FC = () => {
                   {ctaButtonText}
                 </button>
                 <div className="flex flex-col">
-                  <span className="text-[18px] font-bold text-[#0F1111] tabular-nums">
-                    Order Total: {formatINR(orderTotal)}
+                  <span className="text-[18px] font-bold text-[#0F1111]">
+                    Store Quote: Price on Request
                   </span>
                   <span className="text-[11px] text-[#565959]">
                     By placing your order, you agree to Rana Stores&apos;{' '}
@@ -858,35 +848,23 @@ export const CheckoutPage: React.FC = () => {
 
               <dl className="flex flex-col gap-1.5 text-[12px] text-[#0F1111]">
                 <div className="flex justify-between">
-                  <dt>Items:</dt>
-                  <dd className="tabular-nums">{formatINR(itemSaleTotal)}</dd>
+                  <dt>Selected Items:</dt>
+                  <dd className="tabular-nums">{activeItems.reduce((s, i) => s + i.quantity, 0)} unit(s)</dd>
                 </div>
                 <div className="flex justify-between">
                   <dt>Delivery:</dt>
-                  <dd className="tabular-nums">₹0</dd>
+                  <dd className="font-semibold text-success">Available</dd>
                 </div>
-                {effectiveCoupon > 0 && (
-                  <div className="flex justify-between text-success font-medium">
-                    <dt>Coupon ({couponCode}):</dt>
-                    <dd className="tabular-nums">-{formatINR(effectiveCoupon)}</dd>
-                  </div>
-                )}
-                {bankCashback > 0 && (
-                  <div className="flex justify-between text-success font-medium">
-                    <dt>HDFC Card Discount:</dt>
-                    <dd className="tabular-nums">-{formatINR(bankCashback)}</dd>
-                  </div>
-                )}
                 <div className="flex justify-between">
-                  <dt className="text-[#007185]">Marketplace Fee:</dt>
-                  <dd className="tabular-nums">₹{marketplaceFee}</dd>
+                  <dt>Store Pricing:</dt>
+                  <dd className="font-semibold text-[#007185]">Quote on Request</dd>
                 </div>
               </dl>
 
               <div className="pt-2.5 border-t border-[#E7E7E7] flex items-center justify-between">
-                <span className="text-[16px] font-bold text-[#0F1111]">Order Total:</span>
-                <span className="text-[17px] font-bold text-[#B12704] tabular-nums">
-                  {formatINR(orderTotal)}
+                <span className="text-[15px] font-bold text-[#0F1111]">Booking Type:</span>
+                <span className="text-[15px] font-bold text-[#007185]">
+                  Store Enquiry / Quote
                 </span>
               </div>
 
@@ -936,8 +914,8 @@ export const CheckoutPage: React.FC = () => {
               <span className="material-symbols-outlined text-[120px] text-[#0F1111]">
                 qr_code_2
               </span>
-              <span className="font-mono text-[13px] font-bold text-[#B12704]">
-                Pay {formatINR(orderTotal)}
+              <span className="font-mono text-[13px] font-bold text-[#007185]">
+                Confirm Store Booking ({activeItems.reduce((s, i) => s + i.quantity, 0)} item(s))
               </span>
               <span className="text-[11px] text-[#565959]">
                 Scan with Google Pay, PhonePe, Paytm, or BHIM

@@ -1,6 +1,5 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { formatINR } from '../data/products';
 import { useStore } from '../context/StoreContext';
 
 export const WishlistDrawer: React.FC = () => {
@@ -83,16 +82,11 @@ export const WishlistDrawer: React.FC = () => {
                   >
                     {product.title}
                   </Link>
-                  <div className="flex items-baseline gap-2">
-                    <span className="font-headline text-[15px] font-bold text-[#0F1111] tabular-nums">
-                      {formatINR(product.price)}
+                  <div className="flex items-center gap-2 text-[12px]">
+                    <span className="font-semibold text-success">
+                      In Stock ({product.stockCount})
                     </span>
-                    <span className="text-[11px] text-gray-500 line-through tabular-nums">
-                      {formatINR(product.mrp)}
-                    </span>
-                    <span className="text-[11px] font-bold text-deal-red">
-                      {product.discountPct}% off
-                    </span>
+                    <span className="text-[#007185]">· Price on Request</span>
                   </div>
                   <div className="flex items-center gap-2 mt-1">
                     <button

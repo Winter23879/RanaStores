@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
-import { FALLBACK_IMAGE, formatINR } from '../data/products';
+import { FALLBACK_IMAGE } from '../data/products';
 import { useStore } from '../context/StoreContext';
 import { AddAddressModal } from '../components/checkout/AddAddressModal';
 import { AddCardModal } from '../components/checkout/AddCardModal';
@@ -334,8 +334,8 @@ export const AccountPage: React.FC = () => {
                       <span className="text-[12px] font-medium line-clamp-2 group-hover:text-[#C7511F]">
                         {p.title}
                       </span>
-                      <span className="font-headline text-[14px] font-bold">
-                        {formatINR(p.price)}
+                      <span className="text-[12px] font-semibold text-success">
+                        In Stock ({p.stockCount}) · Price on Request
                       </span>
                     </Link>
                   ))}

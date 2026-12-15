@@ -1,6 +1,6 @@
 import { CategoryName, Product } from './products';
 
-export interface FilterOption {
+export interface DynamicFilterOption {
   id: string;
   label: string;
   match: (p: Product) => boolean;
@@ -9,161 +9,141 @@ export interface FilterOption {
 export interface DynamicFilterGroup {
   id: string;
   title: string;
-  options: FilterOption[];
+  options: DynamicFilterOption[];
 }
 
-function textOf(p: Product): string {
-  return `${p.title} ${p.subtitle} ${p.highlights.join(' ')} ${p.specs
-    .map((s) => `${s.label} ${s.value}`)
-    .join(' ')}`.toLowerCase();
-}
+const txt = (p: Product) => `${p.title} ${p.categoryLabel} ${p.highlights.join(' ')}`.toLowerCase();
 
 export const CATEGORY_FILTERS: Record<CategoryName, DynamicFilterGroup[]> = {
   'Air Conditioners': [
     {
-      id: 'ac-tonnage',
-      title: 'Capacity / Tonnage',
+      id: 'ac-type',
+      title: 'AC Type',
       options: [
-        { id: '1ton', label: '1.0 Ton', match: (p) => textOf(p).includes('1 ton') || textOf(p).includes('1.0 ton') },
-        { id: '1.5ton', label: '1.5 Ton', match: (p) => textOf(p).includes('1.5 ton') },
+        { id: 'ac-split', label: 'Split AC', match: (p) => txt(p).includes('split ac') || txt(p).includes('sac') },
+        { id: 'ac-window', label: 'Window AC', match: (p) => txt(p).includes('window ac') || txt(p).includes('wac') },
+        { id: 'ac-hotcold', label: 'Hot & Cold', match: (p) => txt(p).includes('hot and cold') },
       ],
     },
     {
-      id: 'ac-star',
-      title: 'BEE Energy Rating',
+      id: 'ac-ton',
+      title: 'Capacity (Tonnage)',
       options: [
-        { id: '5star', label: '5 Star Inverter', match: (p) => textOf(p).includes('5 star') },
-        { id: '3star', label: '3 Star Inverter', match: (p) => textOf(p).includes('3 star') },
+        { id: 'ac-1t', label: '0.8 – 1.0 Ton', match: (p) => /0\.83t|1ton|1\.0t|123 |133s/.test(txt(p)) },
+        { id: 'ac-15t', label: '1.5 Ton', match: (p) => /1\.5t|183|193|18i|18k|18n|318|518|41489|5000cc|5050|5130|5150|5250/.test(txt(p)) },
+        { id: 'ac-2t', label: '2.0 – 2.2 Ton', match: (p) => /2\.2t|2ton|324|7002cc/.test(txt(p)) },
       ],
     },
     {
       id: 'ac-tech',
-      title: 'Cooling & Features',
+      title: 'Compressor & Star Rating',
       options: [
-        { id: 'conv', label: 'Convertible (4-in-1 / 5-in-1 / 6-in-1)', match: (p) => textOf(p).includes('convertible') || textOf(p).includes('adjustable') },
-        { id: 'copper', label: '100% Copper Condenser', match: (p) => textOf(p).includes('copper') },
-        { id: '52c', label: '52°C High Ambient Cooling', match: (p) => textOf(p).includes('52°c') },
-        { id: 'pm25', label: 'PM 2.5 / Anti-Dust Filter', match: (p) => textOf(p).includes('filter') },
+        { id: 'ac-inv', label: 'Inverter', match: (p) => txt(p).includes('inv') && !txt(p).includes('non-inv') && !txt(p).includes('non inv') },
+        { id: 'ac-noninv', label: 'Fixed Speed (Non-Inverter)', match: (p) => txt(p).includes('non-inv') || txt(p).includes('non inv') || txt(p).includes('fix') },
+        { id: 'ac-5s', label: '5 Star', match: (p) => txt(p).includes('5*') || txt(p).includes('5 star') },
+        { id: 'ac-3s', label: '3 Star', match: (p) => txt(p).includes('3*') || txt(p).includes('3 star') },
       ],
     },
   ],
-  Refrigerators: [
+  'Refrigerators & Freezers': [
     {
-      id: 'ref-door',
-      title: 'Configuration / Door Type',
+      id: 'ref-type',
+      title: 'Product Type',
       options: [
-        { id: 'single', label: 'Single Door', match: (p) => textOf(p).includes('single door') },
-        { id: 'double', label: 'Double Door', match: (p) => textOf(p).includes('double door') },
-        { id: 'sbs', label: 'Side-by-Side', match: (p) => textOf(p).includes('side-by-side') },
+        { id: 'ref-fridge', label: 'Refrigerator', match: (p) => txt(p).includes('fridge') },
+        { id: 'ref-freezer', label: 'Deep Freezer', match: (p) => txt(p).includes('deep freezer') },
+        { id: 'ref-minibar', label: 'Mini Bar (48L – 100L)', match: (p) => /minibar|mini bar|48l|50l|92l|100l/.test(txt(p)) },
+        { id: 'ref-trolly', label: 'Fridge Stand / Trolley', match: (p) => txt(p).includes('trolly') || txt(p).includes('choki') },
       ],
     },
     {
       id: 'ref-cap',
-      title: 'Capacity',
+      title: 'Capacity Range',
       options: [
-        { id: 'under200', label: 'Under 200 L', match: (p) => /180l|184l/.test(textOf(p)) },
-        { id: '200-300', label: '200 L – 300 L', match: (p) => /236l|242l/.test(textOf(p)) },
-        { id: '500plus', label: '500 L & Above', match: (p) => textOf(p).includes('596l') },
-      ],
-    },
-    {
-      id: 'ref-tech',
-      title: 'Cooling Technology',
-      options: [
-        { id: 'frostfree', label: 'Frost-Free', match: (p) => textOf(p).includes('frost-free') },
-        { id: 'direct', label: 'Direct-Cool', match: (p) => textOf(p).includes('direct-cool') },
-        { id: 'conv-fridge', label: 'Convertible Freezer', match: (p) => textOf(p).includes('convertible') },
-        { id: 'inverter', label: 'Digital / Smart Inverter', match: (p) => textOf(p).includes('inverter') },
-      ],
-    },
-  ],
-  'Table & Pedestal Fans': [
-    {
-      id: 'fan-type',
-      title: 'Fan Type',
-      options: [
-        { id: 'table', label: 'Table Fan', match: (p) => textOf(p).includes('table fan') },
-        { id: 'pedestal', label: 'Pedestal Fan', match: (p) => textOf(p).includes('pedestal') },
-        { id: 'usb', label: 'USB Rechargeable / Portable', match: (p) => textOf(p).includes('portable') || textOf(p).includes('usb') },
-      ],
-    },
-    {
-      id: 'fan-motor',
-      title: 'Motor & Power',
-      options: [
-        { id: 'bldc', label: 'BLDC Energy Saver (32W)', match: (p) => textOf(p).includes('bldc') },
-        { id: 'highspeed', label: 'High-Speed (1350+ RPM)', match: (p) => textOf(p).includes('1350') || textOf(p).includes('1360') || textOf(p).includes('high speed') },
-      ],
-    },
-    {
-      id: 'fan-sweep',
-      title: 'Blade Sweep Size',
-      options: [
-        { id: '400mm', label: '400 mm', match: (p) => textOf(p).includes('400mm') },
-        { id: '110mm', label: '110 mm (Mini)', match: (p) => textOf(p).includes('110mm') },
-      ],
-    },
-    {
-      id: 'fan-feat',
-      title: 'Features',
-      options: [
-        { id: 'remote', label: 'Remote Control', match: (p) => textOf(p).includes('remote') },
-        { id: 'inverter-run', label: 'Runs on Inverter / Battery', match: (p) => textOf(p).includes('inverter') || textOf(p).includes('battery') },
+        { id: 'ref-180', label: '175L – 215L', match: (p) => /175l|180l|181l|182l|183l|184l|185l|187l|188l|190l|192l|197l|205l|207l|215l/.test(txt(p)) },
+        { id: 'ref-230', label: '220L – 270L', match: (p) => /219l|222l|230l|231l|235l|236l|240l|241l|242l|251l|261l/.test(txt(p)) },
+        { id: 'ref-300', label: '300L – 600L+', match: (p) => /322l|325l|327l|328l|331l|355l|358l|445l|580l|596l|598l|602l/.test(txt(p)) },
       ],
     },
   ],
   'Washing Machines': [
     {
       id: 'wm-type',
-      title: 'Load & Function Type',
+      title: 'Machine Type',
       options: [
-        { id: 'front', label: 'Front Load', match: (p) => textOf(p).includes('front load') },
-        { id: 'top', label: 'Top Load', match: (p) => textOf(p).includes('top load') },
-        { id: 'semi', label: 'Semi-Automatic', match: (p) => textOf(p).includes('semi-automatic') },
+        { id: 'wm-semi', label: 'Semi-Automatic', match: (p) => txt(p).includes('semi automatic') },
+        { id: 'wm-tl', label: 'Fully Automatic Top Load', match: (p) => txt(p).includes('(tl)') },
+        { id: 'wm-fl', label: 'Fully Automatic Front Load', match: (p) => txt(p).includes('(fl)') },
+        { id: 'wm-dw', label: 'Dishwasher', match: (p) => txt(p).includes('dish washer') },
       ],
     },
     {
       id: 'wm-cap',
-      title: 'Washing Capacity',
+      title: 'Wash Capacity',
       options: [
-        { id: '6.5kg', label: '6.5 kg', match: (p) => textOf(p).includes('6.5 kg') },
-        { id: '7kg', label: '7 kg', match: (p) => textOf(p).includes('7 kg') },
-      ],
-    },
-    {
-      id: 'wm-feat',
-      title: 'Wash Features',
-      options: [
-        { id: 'steam', label: 'Steam / In-Built Heater', match: (p) => textOf(p).includes('steam') || textOf(p).includes('heater') },
-        { id: 'dd', label: 'Direct Drive / EcoSilence', match: (p) => textOf(p).includes('direct drive') || textOf(p).includes('ecosilence') },
+        { id: 'wm-6-75', label: '6 kg – 7.5 kg', match: (p) => /6 kg|6\.5kg|7 kg|7kg|7\.2kg|7\.5kg/.test(txt(p)) },
+        { id: 'wm-8-95', label: '8 kg – 9.5 kg', match: (p) => /8 kg|8kg|8\.5|9 kg|9kg|9\.0|9\.5/.test(txt(p)) },
+        { id: 'wm-10plus', label: '10 kg – 14 kg', match: (p) => /10 kg|10kg|10\.5|11kg|12kg|12 kg|14kg/.test(txt(p)) },
       ],
     },
   ],
-  'Smart TVs': [
+  'Air Coolers': [
+    {
+      id: 'cool-style',
+      title: 'Cooler Style',
+      options: [
+        { id: 'cool-tower', label: 'Tower / Slim / Diet', match: (p) => /tower|diet|slim/.test(txt(p)) },
+        { id: 'cool-desert', label: 'Desert / Jumbo / Duct', match: (p) => /jumbo|duct|storm|desert|airforce|cyclone|tornado/.test(txt(p)) },
+        { id: 'cool-iron', label: 'Iron / Metal Body', match: (p) => /iron|steel|bheem/.test(txt(p)) },
+      ],
+    },
+    {
+      id: 'cool-cap',
+      title: 'Tank Capacity',
+      options: [
+        { id: 'cool-sm', label: 'Up to 55L', match: (p) => /35t|40|50t|55/.test(txt(p)) },
+        { id: 'cool-lg', label: '70L – 160L+', match: (p) => /70|80l|95|100|115|120|125|135|160|175|200/.test(txt(p)) },
+      ],
+    },
+  ],
+  Fans: [
+    {
+      id: 'fan-type',
+      title: 'Fan Type',
+      options: [
+        { id: 'fan-ceil', label: 'Ceiling Fan', match: (p) => txt(p).includes('ceiling') },
+        { id: 'fan-wall', label: 'Wall Fan', match: (p) => txt(p).includes('wall fan') },
+        { id: 'fan-stand', label: 'Pedestal / Standing Fan', match: (p) => txt(p).includes('standing') || txt(p).includes('pedestal') || txt(p).includes('farata') },
+        { id: 'fan-table', label: 'Table Fan', match: (p) => txt(p).includes('table fan') },
+        { id: 'fan-exh', label: 'Exhaust Fan', match: (p) => txt(p).includes('exhaust') },
+      ],
+    },
+    {
+      id: 'fan-feat',
+      title: 'Motor & Features',
+      options: [
+        { id: 'fan-bldc', label: 'BLDC Energy Saver', match: (p) => txt(p).includes('bldc') || txt(p).includes('energion') || txt(p).includes('28w') },
+        { id: 'fan-remote', label: 'With Remote', match: (p) => txt(p).includes('remote') },
+        { id: 'fan-1200', label: '1200mm Sweep', match: (p) => txt(p).includes('1200') || txt(p).includes('1230') },
+      ],
+    },
+  ],
+  'LED & Smart TVs': [
     {
       id: 'tv-size',
       title: 'Screen Size',
       options: [
-        { id: '43', label: '43 inch', match: (p) => textOf(p).includes('43"') },
-        { id: '55', label: '55 inch', match: (p) => textOf(p).includes('55"') },
+        { id: 'tv-32', label: '32 Inch', match: (p) => /32"|32 |32g1|32js|32lb|h32/.test(txt(p)) },
+        { id: 'tv-43', label: '43 Inch', match: (p) => /43"|43 |43s|43q|43p|43g|4309|ua43/.test(txt(p)) },
+        { id: 'tv-50plus', label: '50 – 65 Inch', match: (p) => /50|55|65/.test(txt(p)) },
       ],
     },
     {
       id: 'tv-panel',
       title: 'Display Technology',
       options: [
-        { id: 'oled', label: 'OLED evo', match: (p) => textOf(p).includes('oled') },
-        { id: 'led4k', label: '4K Ultra HD LED', match: (p) => textOf(p).includes('4k') && !textOf(p).includes('oled') },
-        { id: 'dolby', label: 'Dolby Vision / Atmos', match: (p) => textOf(p).includes('dolby') },
-      ],
-    },
-    {
-      id: 'tv-os',
-      title: 'Smart TV Platform',
-      options: [
-        { id: 'googletv', label: 'Google TV', match: (p) => textOf(p).includes('google tv') },
-        { id: 'webos', label: 'LG webOS', match: (p) => textOf(p).includes('webos') },
-        { id: 'tizen', label: 'Samsung Tizen / Bixby', match: (p) => textOf(p).includes('bixby') || p.brand === 'Samsung' },
+        { id: 'tv-qled', label: 'QLED / NanoCell', match: (p) => txt(p).includes('qled') || txt(p).includes('nano') || txt(p).includes('q1') },
+        { id: 'tv-4k', label: '4K Ultra HD', match: (p) => txt(p).includes('4k') || txt(p).includes('ue84') || txt(p).includes('ug23') },
       ],
     },
   ],
@@ -172,191 +152,176 @@ export const CATEGORY_FILTERS: Record<CategoryName, DynamicFilterGroup[]> = {
       id: 'spk-type',
       title: 'Audio Type',
       options: [
-        { id: 'soundbar', label: '5.1ch Soundbar', match: (p) => textOf(p).includes('soundbar') },
-        { id: 'portable', label: 'Portable Bluetooth Speaker', match: (p) => textOf(p).includes('portable') },
-        { id: 'party', label: 'Party Speaker (100W)', match: (p) => textOf(p).includes('party') },
-      ],
-    },
-    {
-      id: 'spk-feat',
-      title: 'Features',
-      options: [
-        { id: 'dolby-audio', label: 'Dolby Audio / Digital', match: (p) => textOf(p).includes('dolby') },
-        { id: 'ip67', label: 'IP67 Waterproof', match: (p) => textOf(p).includes('ip67') },
+        { id: 'spk-bar', label: 'Soundbar', match: (p) => txt(p).includes('soundbar') || txt(p).includes('juke bar') },
+        { id: 'spk-twr', label: 'Tower / Party Speaker', match: (p) => txt(p).includes('tower') || txt(p).includes('turbo') || txt(p).includes('monster') || txt(p).includes('party') },
       ],
     },
   ],
-  Smartphones: [
+  Chimneys: [
     {
-      id: 'mob-mem',
-      title: 'RAM & Storage',
+      id: 'chm-tech',
+      title: 'Motor & Size',
       options: [
-        { id: '128gb', label: '128 GB Storage', match: (p) => textOf(p).includes('128gb') },
-        { id: '256gb', label: '256 GB Storage', match: (p) => textOf(p).includes('256gb') },
-        { id: '12ram', label: '12 GB RAM', match: (p) => textOf(p).includes('12gb') },
-      ],
-    },
-    {
-      id: 'mob-feat',
-      title: 'Camera & Charging',
-      options: [
-        { id: '200mp', label: '200MP Pro Camera', match: (p) => textOf(p).includes('200mp') },
-        { id: 'fastchg', label: '100W+ Fast Charging', match: (p) => textOf(p).includes('100w') || textOf(p).includes('120w') },
-        { id: 'ip68', label: 'IP68 Water Resistant', match: (p) => textOf(p).includes('ip68') },
+        { id: 'chm-bldc', label: 'BLDC Motor', match: (p) => txt(p).includes('bldc') },
+        { id: 'chm-90', label: '90 cm', match: (p) => txt(p).includes('90 cm') },
+        { id: 'chm-60', label: '60 cm / Standard', match: (p) => txt(p).includes('60') || !txt(p).includes('90 cm') },
+        { id: 'chm-hi', label: 'High Suction (1400+ m³/hr)', match: (p) => /1400|1450|1500|1600|1650/.test(txt(p)) },
       ],
     },
   ],
-  'Laptops & Tablets': [
+  'Gas Stoves & Cooktops': [
     {
-      id: 'lap-type',
-      title: 'Device Type',
+      id: 'stove-type',
+      title: 'Cooktop Type',
       options: [
-        { id: 'gaming-lap', label: 'Gaming Laptop (RTX)', match: (p) => textOf(p).includes('rtx') },
-        { id: 'thin-lap', label: 'Thin & Light / Everyday', match: (p) => textOf(p).includes('macbook') || textOf(p).includes('pavilion') },
-        { id: 'tablet', label: 'Android Tablet', match: (p) => textOf(p).includes('tab') },
-      ],
-    },
-    {
-      id: 'lap-cpu',
-      title: 'Processor',
-      options: [
-        { id: 'm3', label: 'Apple M3', match: (p) => textOf(p).includes('m3') },
-        { id: 'i5', label: 'Intel Core i5', match: (p) => textOf(p).includes('core i5') },
-        { id: 'ryzen7', label: 'AMD Ryzen 7', match: (p) => textOf(p).includes('ryzen 7') },
+        { id: 'stv-2b', label: '2 Burner Gas Stove', match: (p) => /2b|2 burner|2burner/.test(txt(p)) },
+        { id: 'stv-3b', label: '3 Burner Gas Stove', match: (p) => /3b|3 b|3 burner|3burner/.test(txt(p)) },
+        { id: 'stv-4b', label: '4 Burner Gas Stove', match: (p) => /4b|4 burner/.test(txt(p)) },
+        { id: 'stv-hob', label: 'Built-in Hob / Hobtop', match: (p) => txt(p).includes('hob') },
+        { id: 'stv-ind', label: 'Induction / Infrared Cooktop', match: (p) => txt(p).includes('induction') || txt(p).includes('infrared') },
       ],
     },
   ],
-  'Earbuds & Headphones': [
+  'Microwaves & Air Fryers': [
     {
-      id: 'aud-type',
-      title: 'Form Factor',
+      id: 'mw-type',
+      title: 'Appliance Type',
       options: [
-        { id: 'overear', label: 'Over-Ear Headphones', match: (p) => textOf(p).includes('headphones') },
-        { id: 'tws', label: 'TWS Earbuds', match: (p) => textOf(p).includes('earbuds') || textOf(p).includes('airpods') },
-      ],
-    },
-    {
-      id: 'aud-anc',
-      title: 'Noise & Battery',
-      options: [
-        { id: 'anc', label: 'Active Noise Cancellation', match: (p) => textOf(p).includes('anc') || textOf(p).includes('noise cancel') },
-        { id: 'longbat', label: '40+ Hours Playback', match: (p) => /42 hours|43 hours|70 hours/.test(textOf(p)) },
+        { id: 'mw-solo', label: 'Solo Microwave', match: (p) => txt(p).includes('solo') },
+        { id: 'mw-conv', label: 'Convection Microwave', match: (p) => txt(p).includes('convection') || txt(p).includes('airfry') || txt(p).includes('air fry') },
+        { id: 'mw-otg', label: 'OTG Oven', match: (p) => txt(p).includes('otg') || txt(p).includes('air oven') },
+        { id: 'mw-af', label: 'Air Fryer', match: (p) => txt(p).includes('air fryer') || txt(p).includes('airfryer') },
       ],
     },
   ],
-  Smartwatches: [
+  'Mixers, Juicers & Blenders': [
     {
-      id: 'wat-feat',
-      title: 'Display & Health',
+      id: 'mix-type',
+      title: 'Appliance Type',
       options: [
-        { id: 'amoled', label: 'AMOLED / OLED Display', match: (p) => textOf(p).includes('amoled') || textOf(p).includes('oled') },
-        { id: 'gps', label: 'Built-in GPS', match: (p) => textOf(p).includes('gps') },
-        { id: 'btcall', label: 'Bluetooth Calling', match: (p) => textOf(p).includes('calling') },
+        { id: 'mix-mg', label: 'Mixer Grinder', match: (p) => txt(p).includes('mixer grinder') },
+        { id: 'mix-jmg', label: 'Juicer Mixer Grinder', match: (p) => txt(p).includes('juicer mixer') },
+        { id: 'mix-juc', label: 'Slow / Citrus Juicer', match: (p) => txt(p).includes('juicer') && !txt(p).includes('mixer') },
+        { id: 'mix-hb', label: 'Hand Blender', match: (p) => txt(p).includes('hand blender') },
+        { id: 'mix-chp', label: 'Chopper / Food Processor', match: (p) => txt(p).includes('chopper') || txt(p).includes('food processor') },
       ],
     },
   ],
-  'Kitchen Appliances': [
+  'Kettles, Toasters & Kitchen': [
     {
       id: 'kit-type',
       title: 'Appliance Type',
       options: [
-        { id: 'mixer', label: 'Mixer Grinder', match: (p) => textOf(p).includes('mixer') },
-        { id: 'airfryer', label: 'Air Fryer', match: (p) => textOf(p).includes('air fryer') },
-        { id: 'microwave', label: 'Convection Microwave', match: (p) => textOf(p).includes('microwave') },
-        { id: 'induction', label: 'Induction Cooktop', match: (p) => textOf(p).includes('induction') },
+        { id: 'kit-ket', label: 'Electric Kettle', match: (p) => txt(p).includes('kettle') },
+        { id: 'kit-tst', label: 'Sandwich Maker / Toaster', match: (p) => txt(p).includes('toaster') || txt(p).includes('panini') || txt(p).includes('sandwich') },
+        { id: 'kit-ckr', label: 'Pressure Cooker / Tawa', match: (p) => txt(p).includes('cooker') || txt(p).includes('tawa') },
+        { id: 'kit-oth', label: 'Atta Chakki / Egg Boiler / Coffee', match: (p) => /chakki|egg|coffee|bbq|frypan|madani|immersion/.test(txt(p)) },
       ],
     },
   ],
-  'Air Coolers': [
+  'Water Purifiers & Dispensers': [
     {
-      id: 'coo-type',
-      title: 'Cooler Type & Tank',
+      id: 'wp-type',
+      title: 'System Type',
       options: [
-        { id: 'personal', label: 'Personal / Tower (12L–36L)', match: (p) => textOf(p).includes('12l') || textOf(p).includes('36l') },
-        { id: 'desert', label: 'Desert Cooler (75L)', match: (p) => textOf(p).includes('75l') },
-        { id: 'honeycomb', label: 'Honeycomb Pads', match: (p) => textOf(p).includes('honeycomb') || textOf(p).includes('hexacool') },
+        { id: 'wp-pur', label: 'Water Purifier / RO', match: (p) => txt(p).includes('water purifier') },
+        { id: 'wp-disp', label: 'Water Dispenser', match: (p) => txt(p).includes('water dispenser') },
+        { id: 'wp-cool', label: 'Commercial Water Cooler', match: (p) => txt(p).includes('water cooler') },
       ],
     },
   ],
-  'Water Heaters (Geysers)': [
+  'Geysers & Room Heaters': [
     {
       id: 'gey-type',
-      title: 'Geyser Type & Capacity',
+      title: 'Heating Type',
       options: [
-        { id: 'storage15', label: 'Storage (15L · 5 Star)', match: (p) => textOf(p).includes('15l') },
-        { id: 'instant3', label: 'Instant (3L · 3000W)', match: (p) => textOf(p).includes('3l') },
+        { id: 'gey-elec', label: 'Electric Geyser', match: (p) => txt(p).includes('electric geyser') },
+        { id: 'gey-gas', label: 'Gas Geyser', match: (p) => txt(p).includes('gas geyser') },
+        { id: 'gey-room', label: 'Room Heater (Quartz/Halogen/Carbon)', match: (p) => txt(p).includes('room heater') },
+        { id: 'gey-ofr', label: 'Oil Filled Radiator (OFR)', match: (p) => txt(p).includes('oil filled') },
+      ],
+    },
+    {
+      id: 'gey-cap',
+      title: 'Tank Capacity',
+      options: [
+        { id: 'gey-sm', label: 'Instant (3L – 6L)', match: (p) => /3l|5l|5\.5l|6l/.test(txt(p)) },
+        { id: 'gey-md', label: '10L – 15L', match: (p) => /10l|15l/.test(txt(p)) },
+        { id: 'gey-lg', label: '25L – 35L', match: (p) => /25l|35l/.test(txt(p)) },
       ],
     },
   ],
-  'Inverters & Stabilizers': [
+  'Irons, Vacuums & Grooming': [
+    {
+      id: 'ir-type',
+      title: 'Category Type',
+      options: [
+        { id: 'ir-iron', label: 'Dry & Steam Irons', match: (p) => txt(p).includes('iron') || txt(p).includes('garment steamer') },
+        { id: 'ir-vac', label: 'Vacuum Cleaners & Air Purifiers', match: (p) => txt(p).includes('vaccum') || txt(p).includes('puriefier') },
+        { id: 'ir-grm', label: 'Hair Dryers, Straighteners & Trimmers', match: (p) => txt(p).includes('hair') || txt(p).includes('trimmer') },
+        { id: 'ir-sew', label: 'Sewing Machines', match: (p) => txt(p).includes('sewing') },
+      ],
+    },
+  ],
+  'Inverters, Stabilizers & Batteries': [
     {
       id: 'inv-type',
-      title: 'Power Equipment Type',
+      title: 'Power Product Type',
       options: [
-        { id: 'inverter', label: 'Pure Sine Wave Inverter', match: (p) => textOf(p).includes('inverter') && !textOf(p).includes('stabilizer') },
-        { id: 'stabilizer', label: 'AC Voltage Stabilizer', match: (p) => textOf(p).includes('stabilizer') },
-      ],
-    },
-  ],
-  'Gaming & Peripherals': [
-    {
-      id: 'gam-type',
-      title: 'Gaming Category',
-      options: [
-        { id: 'console', label: 'PlayStation 5 Console', match: (p) => textOf(p).includes('playstation') },
-        { id: 'monitor', label: '180Hz Gaming Monitor', match: (p) => textOf(p).includes('monitor') },
-        { id: 'mouse-kb', label: 'Mouse & Mechanical Keyboards', match: (p) => textOf(p).includes('mouse') || textOf(p).includes('keyboard') },
-      ],
-    },
-  ],
-  'Smart Home & Security': [
-    {
-      id: 'smt-type',
-      title: 'Smart Device Type',
-      options: [
-        { id: 'cctv', label: '360° Wi-Fi Security Camera', match: (p) => textOf(p).includes('camera') || textOf(p).includes('cctv') },
-        { id: 'alexa', label: 'Alexa Smart Speaker', match: (p) => textOf(p).includes('echo') || textOf(p).includes('alexa') },
-        { id: 'router', label: 'Wi-Fi 6 Router', match: (p) => textOf(p).includes('router') },
+        { id: 'inv-inv', label: 'Inverter / UPS', match: (p) => txt(p).includes('inverter') },
+        { id: 'inv-stab', label: 'Voltage Stabilizer', match: (p) => txt(p).includes('stablizer') },
+        { id: 'inv-bat', label: 'Battery', match: (p) => txt(p).includes('battery') },
       ],
     },
   ],
 };
 
-const SEARCH_KEYWORDS: { pattern: RegExp; category: CategoryName }[] = [
-  { pattern: /\b(ac|acs|split ac|inverter ac|air conditioner)\b/i, category: 'Air Conditioners' },
-  { pattern: /\b(fridge|refrigerator|freezer)\b/i, category: 'Refrigerators' },
-  { pattern: /\b(fan|fans|pedestal|table fan|bldc)\b/i, category: 'Table & Pedestal Fans' },
-  { pattern: /\b(wash|washing machine|washer|front load|top load)\b/i, category: 'Washing Machines' },
-  { pattern: /\b(tv|tvs|oled|4k|bravia|smart tv)\b/i, category: 'Smart TVs' },
-  { pattern: /\b(speaker|soundbar|partybox|bluetooth speaker)\b/i, category: 'Speakers & Soundbars' },
-  { pattern: /\b(phone|smartphone|iphone|galaxy|oneplus|redmi|5g)\b/i, category: 'Smartphones' },
-  { pattern: /\b(laptop|macbook|tablet|tab|rtx|pavilion|loq)\b/i, category: 'Laptops & Tablets' },
-  { pattern: /\b(earbud|headphone|airpods|anc|airdopes)\b/i, category: 'Earbuds & Headphones' },
-  { pattern: /\b(watch|smartwatch|amoled)\b/i, category: 'Smartwatches' },
-  { pattern: /\b(kitchen|mixer|grinder|air fryer|microwave|induction)\b/i, category: 'Kitchen Appliances' },
-  { pattern: /\b(cooler|air cooler|desert|honeycomb)\b/i, category: 'Air Coolers' },
-  { pattern: /\b(geyser|water heater|heater)\b/i, category: 'Water Heaters (Geysers)' },
-  { pattern: /\b(inverter|stabilizer|ups|v-guard)\b/i, category: 'Inverters & Stabilizers' },
-  { pattern: /\b(gaming|ps5|monitor|mouse|keyboard)\b/i, category: 'Gaming & Peripherals' },
-  { pattern: /\b(cctv|camera|echo|alexa|router|smart home)\b/i, category: 'Smart Home & Security' },
-];
-
 export function resolveActiveFilterGroups(
   activePill: string,
   searchQuery: string
-): { contextLabel: string | null; groups: DynamicFilterGroup[] } {
+): { contextLabel: string; groups: DynamicFilterGroup[] } {
   if (activePill in CATEGORY_FILTERS) {
-    const cat = activePill as CategoryName;
-    return { contextLabel: cat, groups: CATEGORY_FILTERS[cat] };
+    return {
+      contextLabel: activePill,
+      groups: CATEGORY_FILTERS[activePill as CategoryName],
+    };
   }
 
-  if (searchQuery.trim()) {
-    for (const rule of SEARCH_KEYWORDS) {
-      if (rule.pattern.test(searchQuery)) {
-        return { contextLabel: rule.category, groups: CATEGORY_FILTERS[rule.category] };
-      }
-    }
-  }
+  const q = searchQuery.trim().toLowerCase();
+  if (!q) return { contextLabel: '', groups: [] };
 
-  return { contextLabel: null, groups: [] };
+  if (/fan|ceiling|pedestal|exhaust/.test(q))
+    return { contextLabel: 'Fans', groups: CATEGORY_FILTERS.Fans };
+  if (/fridge|refrigerator|freezer/.test(q))
+    return { contextLabel: 'Refrigerators & Freezers', groups: CATEGORY_FILTERS['Refrigerators & Freezers'] };
+  if (/ac|air condition|split|window/.test(q))
+    return { contextLabel: 'Air Conditioners', groups: CATEGORY_FILTERS['Air Conditioners'] };
+  if (/wash|dishwasher/.test(q))
+    return { contextLabel: 'Washing Machines', groups: CATEGORY_FILTERS['Washing Machines'] };
+  if (/cooler/.test(q))
+    return { contextLabel: 'Air Coolers', groups: CATEGORY_FILTERS['Air Coolers'] };
+  if (/tv|led|qled/.test(q))
+    return { contextLabel: 'LED & Smart TVs', groups: CATEGORY_FILTERS['LED & Smart TVs'] };
+  if (/speaker|soundbar/.test(q))
+    return { contextLabel: 'Speakers & Soundbars', groups: CATEGORY_FILTERS['Speakers & Soundbars'] };
+  if (/chimney/.test(q))
+    return { contextLabel: 'Chimneys', groups: CATEGORY_FILTERS.Chimneys };
+  if (/stove|hob|induction|infrared/.test(q))
+    return { contextLabel: 'Gas Stoves & Cooktops', groups: CATEGORY_FILTERS['Gas Stoves & Cooktops'] };
+  if (/microwave|otg|air fryer|airfryer/.test(q))
+    return { contextLabel: 'Microwaves & Air Fryers', groups: CATEGORY_FILTERS['Microwaves & Air Fryers'] };
+  if (/mixer|juicer|blender|chopper/.test(q))
+    return { contextLabel: 'Mixers, Juicers & Blenders', groups: CATEGORY_FILTERS['Mixers, Juicers & Blenders'] };
+  if (/kettle|toaster|cooker|tawa/.test(q))
+    return { contextLabel: 'Kettles, Toasters & Kitchen', groups: CATEGORY_FILTERS['Kettles, Toasters & Kitchen'] };
+  if (/water|purifier|dispenser/.test(q))
+    return { contextLabel: 'Water Purifiers & Dispensers', groups: CATEGORY_FILTERS['Water Purifiers & Dispensers'] };
+  if (/geyser|heater|radiator|ofr/.test(q))
+    return { contextLabel: 'Geysers & Room Heaters', groups: CATEGORY_FILTERS['Geysers & Room Heaters'] };
+  if (/iron|vacuum|trimmer|hair|sewing/.test(q))
+    return { contextLabel: 'Irons, Vacuums & Grooming', groups: CATEGORY_FILTERS['Irons, Vacuums & Grooming'] };
+  if (/inverter|stabilizer|stablizer|battery/.test(q))
+    return { contextLabel: 'Inverters, Stabilizers & Batteries', groups: CATEGORY_FILTERS['Inverters, Stabilizers & Batteries'] };
+
+  return { contextLabel: '', groups: [] };
 }

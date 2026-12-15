@@ -6,7 +6,6 @@ import {
   CategoryName,
   FALLBACK_IMAGE,
   Product,
-  formatINR,
 } from '../data/products';
 import { CATEGORY_FILTERS } from '../data/categoryFilters';
 import { getCategorySpecTemplate } from '../data/categorySpecs';
@@ -19,6 +18,7 @@ export const AdminDashboardPage: React.FC = () => {
     logoutAdmin,
     products,
     addProduct,
+    updateProduct,
     deleteProduct,
     resetCatalog,
     orders,
@@ -30,10 +30,11 @@ export const AdminDashboardPage: React.FC = () => {
   const [loginError, setLoginError] = useState('');
 
   const [activeTab, setActiveTab] = useState<'inventory' | 'add' | 'orders'>('inventory');
+  const [editingProductId, setEditingProductId] = useState<string | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [catFilter, setCatFilter] = useState<'all' | CategoryName>('all');
 
-  // Add Product Form State (with rich options & category-conditional filter attributes & brands)
+  // Add/Edit Product Form State (with rich options & category-conditional filter attributes & brands)
   const [category, setCategory] = useState<CategoryName>('Air Conditioners');
   const availableBrands = useMemo(
     () =>
@@ -47,9 +48,7 @@ export const AdminDashboardPage: React.FC = () => {
   const [brandSelection, setBrandSelection] = useState<string>(() => availableBrands[0] || '__custom__');
   const [customBrand, setCustomBrand] = useState('');
   const [sku, setSku] = useState('');
-  const [price, setPrice] = useState('39990');
-  const [mrp, setMrp] = useState('59990');
-  const [stockCount, setStockCount] = useState('25');
+  const [stockCount, setStockCount] = useState('1');
   const [inStock, setInStock] = useState(true);
   const [uploadedImages, setUploadedImages] = useState<string[]>([]);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -129,14 +128,76 @@ export const AdminDashboardPage: React.FC = () => {
     else setLoginError('');
   };
 
+  const resetFormFields = (nextCat: CategoryName = category) => {
+    setEditingProductId(null);
+    setName('');
+    setCustomBrand('');
+    setSku('');
+    setStockCount('1');
+    setInStock(true);
+    setUploadedImages([]);
+    setHighlightsText('');
+    setSelectedFilterLabels([]);
+    setSpecValues({});
+    const nextBrands = Array.from(
+      new Set(products.filter((p) => p.category === nextCat).map((p) => p.brand))
+    ).sort((a, b) => a.localeCompare(b));
+    setBrandSelection(nextBrands[0] || '__custom__');
+  };
+
+  const startEditProduct = (p: Product) => {
+    setEditingProductId(p.id);
+    setCategory(p.category);
+    setName(p.title);
+    const catBrands = Array.from(
+      new Set(products.filter((item) => item.category === p.category).map((item) => item.brand))
+    );
+    if (catBrands.includes(p.brand)) {
+      setBrandSelection(p.brand);
+      setCustomBrand('');
+    } else {
+      setBrandSelection('__custom__');
+      setCustomBrand(p.brand);
+    }
+    setSku(p.sku);
+    setStockCount(String(p.stockCount));
+    setInStock(p.inStock);
+    setUploadedImages(Array.from(new Set([p.image, ...p.gallery.map((g) => g.src)])));
+    setSeller(p.seller);
+    setOrigin(p.origin);
+    setPayOnDelivery(p.payOnDelivery);
+    setExpressDelivery(p.expressDelivery);
+    setIsFeatured(p.isFeatured);
+    setIsBestSeller(p.isBestSeller);
+    setIsDealOfTheDay(p.isDealOfTheDay);
+
+    const template = getCategorySpecTemplate(p.category);
+    const catFilterLabels = new Set(
+      (CATEGORY_FILTERS[p.category] || []).flatMap((g) => g.options.map((o) => o.label))
+    );
+    setSelectedFilterLabels(p.highlights.filter((h) => catFilterLabels.has(h)));
+    setHighlightsText(p.highlights.filter((h) => !catFilterLabels.has(h)).join('\n'));
+
+    const restoredSpecs: Record<string, string> = {};
+    if (p.specSections) {
+      for (const sec of p.specSections) {
+        const secTpl = template.find((t) => t.title === sec.title);
+        if (!secTpl) continue;
+        for (const row of sec.rows) {
+          const fld = secTpl.fields.find((f) => f.label === row.label);
+          if (fld) restoredSpecs[fld.key] = row.value;
+        }
+      }
+    }
+    setSpecValues(restoredSpecs);
+    setFormNotice('');
+    setActiveTab('add');
+  };
+
   const handleAddProduct = (e: React.FormEvent) => {
     e.preventDefault();
     const resolvedBrand =
       brandSelection === '__custom__' ? customBrand.trim() : brandSelection.trim();
-    const cleanPrice = Math.max(99, Number(price) || 0);
-    const cleanMrp = Math.max(cleanPrice, Number(mrp) || cleanPrice);
-    const discountPct =
-      cleanMrp > cleanPrice ? Math.round(((cleanMrp - cleanPrice) / cleanMrp) * 100) : 0;
 
     if (!name.trim() || !resolvedBrand) {
       setFormNotice('Please enter a product name and select a brand.');
@@ -159,56 +220,56 @@ export const AdminDashboardPage: React.FC = () => {
         ? fullGallery
         : [...fullGallery, ...Array(4 - fullGallery.length).fill(mainImg)];
 
-    const id = `adm-${Date.now()}`;
-    const cleanSku = sku.trim() || `RS-${Math.floor(10000 + Math.random() * 89999)}`;
-    const fullTitle =
-      combinedHighlights.length > 0
-        ? `${name.trim()}, ${combinedHighlights.join(', ')}, ${cleanSku}`
-        : name.trim();
+    const existing = editingProductId
+      ? products.find((item) => item.id === editingProductId)
+      : undefined;
+    const id = existing ? existing.id : `adm-${Date.now()}`;
+    const cleanSku = sku.trim() || existing?.sku || `RS-${Math.floor(10000 + Math.random() * 89999)}`;
+    const cleanStock = Math.max(0, Number(stockCount) || 0);
+    const fullTitle = name.trim();
 
     const newProduct: Product = {
       id,
       sku: cleanSku,
-      slug: `${id}-${name
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/(^-|-$)/g, '')}`,
+      slug:
+        existing?.slug ||
+        `${id}-${name
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/(^-|-$)/g, '')}`,
       title: fullTitle,
       brand: resolvedBrand,
       modelCode: cleanSku,
       category,
-      categoryLabel: category,
+      categoryLabel: existing?.categoryLabel || category,
       image: mainImg,
       gallery: paddedGallery.map((src, i) => ({
         src,
         alt: `${name.trim()} view ${i + 1}`,
       })),
-      price: cleanPrice,
-      mrp: cleanMrp,
-      discountPct,
-      rating: 4.6,
-      reviewCount: 1,
-      reviewCountLabel: '1',
-      boughtLabel: 'New launch at Rana Stores',
-      dealBadgeText: isDealOfTheDay ? 'Deal of the Day' : 'New Arrival',
-      dealCountdownSeconds: isDealOfTheDay ? 6 * 3600 : undefined,
-      couponHint: cleanPrice >= 10000 ? 'Save ₹1,500 with DIWALI10' : undefined,
+      price: 0,
+      mrp: 0,
+      discountPct: 0,
+      rating: existing?.rating || 4.6,
+      reviewCount: existing?.reviewCount || 1,
+      reviewCountLabel: existing?.reviewCountLabel || '1',
+      boughtLabel: `${cleanStock} unit${cleanStock > 1 ? 's' : ''} available in store`,
+      dealBadgeText: isDealOfTheDay ? 'Featured Pick' : 'Available in Store',
+      dealCountdownSeconds: undefined,
+      couponHint: undefined,
       beeStars: combinedHighlights.some((h) => h.includes('5 Star') || h.includes('BLDC'))
         ? 5
         : 4,
       specBadge: combinedHighlights[0] || category,
       subtitle: combinedHighlights.slice(0, 2).join(' · ') || warranty,
       deliveryNote: expressDelivery
-        ? 'Free 24-hour delivery by Tomorrow'
+        ? 'Store pickup & doorstep delivery available'
         : 'Standard delivery in 2–3 days',
       expressDelivery,
-      offers: [
-        ...(isDealOfTheDay ? (['diwali'] as const) : []),
-        ...(cleanPrice >= 5000 ? (['emi'] as const) : []),
-      ],
-      roomSize: cleanPrice >= 35000 ? 'large' : 'medium',
+      offers: [...(isDealOfTheDay ? (['diwali'] as const) : []), 'emi'],
+      roomSize: 'medium',
       inStock,
-      stockCount: Math.max(0, Number(stockCount) || 0),
+      stockCount: cleanStock,
       isFeatured,
       isBestSeller,
       isDealOfTheDay,
@@ -220,7 +281,7 @@ export const AdminDashboardPage: React.FC = () => {
       specs: [
         { label: 'Brand & SKU', value: `${resolvedBrand} (${cleanSku})`, mono: true },
         { label: 'Category', value: category },
-        { label: 'Selected Attributes', value: selectedFilterLabels.join(', ') || 'Standard' },
+        { label: 'Available Stock', value: `${cleanStock} unit${cleanStock > 1 ? 's' : ''}` },
         { label: 'Warranty', value: warranty },
       ],
       specSections: activeSpecTemplate
@@ -251,7 +312,7 @@ export const AdminDashboardPage: React.FC = () => {
         lead: h.split(' ').slice(0, 3).join(' ').toUpperCase(),
         text: `${h} — genuine ${resolvedBrand} (${cleanSku}) product.`,
       })),
-      reviews: [
+      reviews: existing?.reviews || [
         {
           id: 'rev-init',
           author: 'Verified Launch Buyer',
@@ -265,15 +326,14 @@ export const AdminDashboardPage: React.FC = () => {
       ],
     };
 
-    addProduct(newProduct);
-    setName('');
-    setCustomBrand('');
-    setSku('');
-    setUploadedImages([]);
-    setHighlightsText('');
-    setSelectedFilterLabels([]);
-    setSpecValues({});
-    setFormNotice('Product added live to the storefront catalog!');
+    if (existing) {
+      updateProduct(newProduct);
+      setFormNotice('Product updated live on the storefront!');
+    } else {
+      addProduct(newProduct);
+      setFormNotice('Product added live to the storefront catalog!');
+    }
+    resetFormFields(category);
     setActiveTab('inventory');
   };
 
@@ -292,7 +352,7 @@ export const AdminDashboardPage: React.FC = () => {
     });
   }, [products, catFilter, searchTerm]);
 
-  const totalRevenue = orders.reduce((s, o) => s + o.totalPaid, 0);
+  const totalUnits = products.reduce((s, p) => s + p.stockCount, 0);
 
   if (!adminAuthed) {
     return (
@@ -408,9 +468,9 @@ export const AdminDashboardPage: React.FC = () => {
             <div className="font-headline text-[28px] font-bold mt-1">{orders.length}</div>
           </div>
           <div className="bg-white rounded-2xl p-5 shadow-sm">
-            <div className="text-[12px] text-gray-500">Order Revenue</div>
+            <div className="text-[12px] text-gray-500">Total Stock Units</div>
             <div className="font-headline text-[28px] font-bold text-success mt-1">
-              {formatINR(totalRevenue)}
+              {totalUnits}
             </div>
           </div>
         </div>
@@ -432,6 +492,7 @@ export const AdminDashboardPage: React.FC = () => {
             <button
               type="button"
               onClick={() => {
+                resetFormFields();
                 setFormNotice('');
                 setActiveTab('add');
               }}
@@ -441,7 +502,7 @@ export const AdminDashboardPage: React.FC = () => {
                   : 'bg-white text-[#0F1111] hover:bg-gray-100'
               }`}
             >
-              + Add New Product
+              {editingProductId ? 'Edit Product' : '+ Add New Product'}
             </button>
             <button
               type="button"
@@ -461,7 +522,7 @@ export const AdminDashboardPage: React.FC = () => {
             onClick={resetCatalog}
             className="text-[12px] text-gray-500 hover:text-deal-red underline"
           >
-            Reset to Default 75 Products
+            Reset to Default Inventory
           </button>
         </div>
 
@@ -496,7 +557,7 @@ export const AdminDashboardPage: React.FC = () => {
                   <tr className="border-b border-gray-200 text-gray-500 text-[12px]">
                     <th className="py-3 pr-3">Product</th>
                     <th className="py-3 px-3">Category</th>
-                    <th className="py-3 px-3">Price</th>
+                    <th className="py-3 px-3">Pricing</th>
                     <th className="py-3 px-3">Stock</th>
                     <th className="py-3 px-3">Tags</th>
                     <th className="py-3 pl-3 text-right">Actions</th>
@@ -530,10 +591,9 @@ export const AdminDashboardPage: React.FC = () => {
                       </td>
                       <td className="py-3 px-3 whitespace-nowrap">{p.category}</td>
                       <td className="py-3 px-3 whitespace-nowrap">
-                        <div className="font-bold tabular-nums">{formatINR(p.price)}</div>
-                        {p.discountPct > 0 && (
-                          <div className="text-[11px] text-deal-red">-{p.discountPct}% off</div>
-                        )}
+                        <span className="text-[12px] font-medium text-[#007185]">
+                          Price on Request
+                        </span>
                       </td>
                       <td className="py-3 px-3 whitespace-nowrap">
                         <span
@@ -561,13 +621,22 @@ export const AdminDashboardPage: React.FC = () => {
                         </div>
                       </td>
                       <td className="py-3 pl-3 text-right whitespace-nowrap">
-                        <button
-                          type="button"
-                          onClick={() => deleteProduct(p.id)}
-                          className="px-3.5 py-1.5 rounded-full bg-deal-red/10 hover:bg-deal-red text-deal-red hover:text-white text-[12px] font-semibold transition-colors"
-                        >
-                          Delete
-                        </button>
+                        <div className="inline-flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => startEditProduct(p)}
+                            className="px-3.5 py-1.5 rounded-full bg-[#EEF3FA] hover:bg-[#002046] text-[#002046] hover:text-white text-[12px] font-semibold transition-colors"
+                          >
+                            Edit
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => deleteProduct(p.id)}
+                            className="px-3.5 py-1.5 rounded-full bg-deal-red/10 hover:bg-deal-red text-deal-red hover:text-white text-[12px] font-semibold transition-colors"
+                          >
+                            Delete
+                          </button>
+                        </div>
                       </td>
                     </tr>
                   ))}
@@ -583,18 +652,32 @@ export const AdminDashboardPage: React.FC = () => {
             <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-gray-100 mb-6">
               <div>
                 <h2 className="font-headline text-[22px] font-bold">
-                  Add New Product to Storefront
+                  {editingProductId ? 'Edit Existing Product' : 'Add New Product to Storefront'}
                 </h2>
                 <p className="text-[13px] text-gray-500">
                   Select a category first — only filter attributes relevant to that category will
                   appear below.
                 </p>
               </div>
-              {formNotice && (
-                <span className="px-4 py-1.5 rounded-full bg-deal-red/10 text-deal-red text-[12px] font-semibold">
-                  {formNotice}
-                </span>
-              )}
+              <div className="flex items-center gap-2">
+                {editingProductId && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      resetFormFields();
+                      setActiveTab('inventory');
+                    }}
+                    className="px-4 py-1.5 rounded-full border border-gray-300 bg-white hover:bg-gray-50 text-[12px] font-semibold"
+                  >
+                    Cancel Edit
+                  </button>
+                )}
+                {formNotice && (
+                  <span className="px-4 py-1.5 rounded-full bg-deal-red/10 text-deal-red text-[12px] font-semibold">
+                    {formNotice}
+                  </span>
+                )}
+              </div>
             </div>
 
             <form onSubmit={handleAddProduct} className="grid grid-cols-1 lg:grid-cols-12 gap-6 text-[13px]">
@@ -655,40 +738,22 @@ export const AdminDashboardPage: React.FC = () => {
                   />
                 </label>
 
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <label className="flex flex-col gap-1">
                     <span className="font-bold">SKU / Model</span>
                     <input
                       type="text"
                       value={sku}
                       onChange={(e) => setSku(e.target.value)}
-                      placeholder="AW15-R7-5050"
+                      placeholder="RS-101"
                       className="rounded-xl border border-gray-300 px-3 py-2 font-mono text-[12px]"
                     />
                   </label>
                   <label className="flex flex-col gap-1">
-                    <span className="font-bold">Sale Price (₹) *</span>
+                    <span className="font-bold">Stock Qty *</span>
                     <input
                       type="number"
-                      required
-                      value={price}
-                      onChange={(e) => setPrice(e.target.value)}
-                      className="rounded-xl border border-gray-300 px-3 py-2 font-mono"
-                    />
-                  </label>
-                  <label className="flex flex-col gap-1">
-                    <span className="font-bold">M.R.P. (₹)</span>
-                    <input
-                      type="number"
-                      value={mrp}
-                      onChange={(e) => setMrp(e.target.value)}
-                      className="rounded-xl border border-gray-300 px-3 py-2 font-mono"
-                    />
-                  </label>
-                  <label className="flex flex-col gap-1">
-                    <span className="font-bold">Stock Qty</span>
-                    <input
-                      type="number"
+                      min={0}
                       value={stockCount}
                       onChange={(e) => setStockCount(e.target.value)}
                       className="rounded-xl border border-gray-300 px-3 py-2 font-mono"
@@ -923,7 +988,7 @@ export const AdminDashboardPage: React.FC = () => {
                   type="submit"
                   className="w-full py-3.5 rounded-full bg-[#FFD814] hover:bg-[#F7CA00] text-[#0F1111] font-semibold text-[14px] border border-[#FCD200] shadow-sm"
                 >
-                  Publish Product to Store
+                  {editingProductId ? 'Save Product Changes' : 'Publish Product to Store'}
                 </button>
               </div>
 
@@ -1023,7 +1088,7 @@ export const AdminDashboardPage: React.FC = () => {
                   <div>
                     <div className="font-mono font-bold text-[14px]">#{o.id}</div>
                     <div className="text-gray-500">
-                      {o.date} · {o.items.length} item(s) · {formatINR(o.totalPaid)} ·{' '}
+                      {o.date} · {o.items.length} item(s) · Store Quote ·{' '}
                       {o.paymentMethod}
                     </div>
                     <div className="text-[12px] text-gray-500">{o.address}</div>

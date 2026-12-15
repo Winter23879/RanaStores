@@ -1,8 +1,7 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
-import { formatINR } from '../data/products';
 import { useStore } from '../context/StoreContext';
 
 export const CartPage: React.FC = () => {
@@ -10,30 +9,11 @@ export const CartPage: React.FC = () => {
     getProductById,
     cart,
     totalItems,
-    totalMrp,
-    totalSale,
-    totalDiscount,
-    couponCode,
-    couponDiscount,
     updateQty,
     removeItem,
-    applyCoupon,
     setBuyNowItem,
   } = useStore();
   const navigate = useNavigate();
-
-  const [couponDraft, setCouponDraft] = useState(couponCode || 'DIWALI10');
-  const [couponMsg, setCouponMsg] = useState(
-    couponDiscount > 0 ? `${couponCode} applied: Extra ${formatINR(couponDiscount)} off!` : ''
-  );
-
-  const payable = Math.max(0, totalSale - couponDiscount);
-
-  const handleCouponSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const res = applyCoupon(couponDraft);
-    setCouponMsg(res.message);
-  };
 
   const handleCheckout = () => {
     setBuyNowItem(null);
@@ -93,9 +73,6 @@ export const CartPage: React.FC = () => {
               {cart.map((item) => {
                 const product = getProductById(item.productId);
                 if (!product) return null;
-                const lineTotal = item.unitPrice * item.quantity;
-                const lineMrp = item.unitMrp * item.quantity;
-                const lineSavings = Math.max(0, lineMrp - lineTotal);
 
                 return (
                   <article
@@ -162,14 +139,11 @@ export const CartPage: React.FC = () => {
                     </div>
 
                     <div className="sm:col-span-3 flex flex-col sm:items-end gap-0.5">
-                      <span className="font-headline text-[20px] font-bold text-[#0F1111] tabular-nums">
-                        {formatINR(lineTotal)}
+                      <span className="font-headline text-[15px] font-bold text-[#007185]">
+                        Price on Request
                       </span>
-                      <span className="text-[12px] text-gray-400 line-through tabular-nums">
-                        {formatINR(lineMrp)}
-                      </span>
-                      <span className="text-[12px] font-semibold text-deal-red">
-                        Save {formatINR(lineSavings)}
+                      <span className="text-[12px] font-semibold text-success">
+                        In Stock ({product.stockCount} available)
                       </span>
                     </div>
                   </article>
@@ -177,62 +151,26 @@ export const CartPage: React.FC = () => {
               })}
             </section>
 
-            {/* Right 4 Cols: Order Summary */}
+            {/* Right 4 Cols: Enquiry Summary */}
             <aside className="lg:col-span-4 lg:sticky lg:top-32 bg-white rounded-3xl shadow-sm p-6 flex flex-col gap-5">
               <h2 className="font-headline text-[20px] font-bold text-[#0F1111] pb-3 border-b border-gray-100">
-                Order Summary
+                Enquiry Summary
               </h2>
 
-              <form onSubmit={handleCouponSubmit} className="flex flex-col gap-1.5">
-                <label htmlFor="coupon-input" className="text-[12px] font-bold text-[#0F1111]">
-                  Festive Coupon Code
-                </label>
-                <div className="flex items-center gap-2">
-                  <input
-                    id="coupon-input"
-                    type="text"
-                    value={couponDraft}
-                    onChange={(e) => setCouponDraft(e.target.value)}
-                    className="w-full rounded-xl border border-gray-300 px-3 py-2 font-mono text-[13px] uppercase"
-                  />
-                  <button
-                    type="submit"
-                    className="px-4 py-2 rounded-full bg-light-primary text-white text-[12px] font-semibold shrink-0"
-                  >
-                    Apply
-                  </button>
-                </div>
-                {couponMsg && <span className="text-[12px] text-success font-medium">{couponMsg}</span>}
-              </form>
-
-              <dl className="flex flex-col gap-2.5 pt-3 border-t border-gray-100 text-[14px]">
+              <dl className="flex flex-col gap-2.5 pt-1 text-[14px]">
                 <div className="flex items-center justify-between">
-                  <dt className="text-gray-500">
-                    Total MRP ({totalItems} {totalItems === 1 ? 'item' : 'items'})
-                  </dt>
-                  <dd className="font-mono font-semibold tabular-nums">{formatINR(totalMrp)}</dd>
-                </div>
-                <div className="flex items-center justify-between">
-                  <dt className="text-gray-500">Festive Discount</dt>
-                  <dd className="font-mono font-semibold text-success tabular-nums">
-                    - {formatINR(totalDiscount)}
+                  <dt className="text-gray-500">Total Selected Units</dt>
+                  <dd className="font-mono font-semibold tabular-nums">
+                    {totalItems} {totalItems === 1 ? 'item' : 'items'}
                   </dd>
                 </div>
                 <div className="flex items-center justify-between">
-                  <dt className="text-gray-500">Coupon ({couponCode || 'NONE'})</dt>
-                  <dd className="font-mono font-semibold text-success tabular-nums">
-                    - {formatINR(couponDiscount)}
-                  </dd>
+                  <dt className="text-gray-500">Store Pricing</dt>
+                  <dd className="font-semibold text-[#007185] text-[13px]">Quote on Request</dd>
                 </div>
                 <div className="flex items-center justify-between">
                   <dt className="text-gray-500">Delivery &amp; Installation</dt>
-                  <dd className="font-bold text-success text-[13px]">FREE</dd>
-                </div>
-                <div className="flex items-center justify-between pt-3 border-t border-gray-100">
-                  <dt className="font-headline text-[18px] font-bold">Total Payable</dt>
-                  <dd className="font-headline text-[24px] font-extrabold tabular-nums">
-                    {formatINR(payable)}
-                  </dd>
+                  <dd className="font-bold text-success text-[13px]">Available</dd>
                 </div>
               </dl>
 
@@ -241,7 +179,7 @@ export const CartPage: React.FC = () => {
                 onClick={handleCheckout}
                 className="w-full py-3.5 px-6 rounded-full bg-amazon-yellow hover:bg-amazon-yellow-hover text-[#0F1111] font-body text-[15px] font-medium shadow-sm transition-colors"
               >
-                Proceed to Buy
+                Proceed to Store Enquiry / Booking
               </button>
 
               <div className="flex items-center justify-center gap-2 text-gray-500 text-[12px]">

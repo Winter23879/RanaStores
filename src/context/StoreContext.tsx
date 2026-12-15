@@ -108,48 +108,25 @@ interface StoreContextValue {
   getProductById: (id: string) => Product | undefined;
 }
 
-const DEFAULT_CART: CartItem[] = [
-  {
-    key: 'ac-001__1.5 Ton',
-    productId: 'ac-001',
-    variantLabel: '1.5 Ton',
-    unitPrice: 46490,
-    unitMrp: 75990,
-    quantity: 1,
-  },
-  {
-    key: 'fan-005',
-    productId: 'fan-005',
-    unitPrice: 3899,
-    unitMrp: 5490,
-    quantity: 1,
-  },
-  {
-    key: 'coo-003',
-    productId: 'coo-003',
-    unitPrice: 6199,
-    unitMrp: 9050,
-    quantity: 1,
-  },
-];
+const DEFAULT_CART: CartItem[] = [];
 
 const DEFAULT_ORDERS: OrderRecord[] = [
   {
     id: 'RS-2026-7924',
-    date: '10 Oct 2026',
+    date: '14 Dec 2026',
     status: 'Delivered & Installed',
     items: [
       {
-        key: 'fan-005',
-        productId: 'fan-005',
-        unitPrice: 3899,
-        unitMrp: 5490,
-        quantity: 2,
+        key: 'rs-001',
+        productId: 'rs-001',
+        unitPrice: 0,
+        unitMrp: 0,
+        quantity: 1,
       },
     ],
-    totalPaid: 7798,
-    paymentMethod: 'UPI (aarav@okhdfcbank)',
-    installSlot: 'Completed on 11 Oct 2026',
+    totalPaid: 0,
+    paymentMethod: 'Store Quote / Direct',
+    installSlot: 'Completed on 14 Dec 2026',
     address: '402, Sea Breeze Apartments, Bandra West, Mumbai — 400050',
   },
 ];
@@ -200,7 +177,7 @@ const DEFAULT_USER: CustomerUser = {
   phone: '+91 98480 12345',
 };
 
-const STORAGE_KEY = 'rana-stores-state-v4';
+const STORAGE_KEY = 'rana-stores-state-v5';
 
 const StoreContext = createContext<StoreContextValue | null>(null);
 
@@ -274,15 +251,15 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const [savedAddresses, setSavedAddresses] = useState<SavedAddress[]>(DEFAULT_ADDRESSES);
   const [savedCards, setSavedCards] = useState<SavedCard[]>(DEFAULT_CARDS);
-  const [recentlyViewed, setRecentlyViewed] = useState<string[]>(['ac-001', 'tv-001', 'mob-001']);
+  const [recentlyViewed, setRecentlyViewed] = useState<string[]>(['rs-001', 'rs-018', 'rs-020']);
 
   const [authModalOpen, setAuthModalOpenState] = useState(false);
   const [authModalTab, setAuthModalTab] = useState<'login' | 'signup'>('login');
 
-  const [couponCode, setCouponCode] = useState<string>('DIWALI10');
-  const [couponDiscount, setCouponDiscount] = useState<number>(1500);
+  const [couponCode, setCouponCode] = useState<string>('');
+  const [couponDiscount, setCouponDiscount] = useState<number>(0);
   const [pincode, setPincode] = useState<string>('524004');
-  const [wishlist, setWishlist] = useState<string[]>(['ac-001', 'tv-001', 'mob-001']);
+  const [wishlist, setWishlist] = useState<string[]>(['rs-001', 'rs-018', 'rs-020']);
   const [compareIds, setCompareIds] = useState<string[]>([]);
   const [buyNowItem, setBuyNowItem] = useState<CartItem | null>(null);
   const [toast, setToast] = useState<ToastMessage | null>(null);
@@ -394,7 +371,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const resetCatalog = () => {
     setProducts(INITIAL_PRODUCTS);
-    showToast('Catalog reset to default 75 products.');
+    showToast('Catalog reset to default Rana Stores inventory.');
   };
 
   const addSavedAddress = (addr: SavedAddress) => {

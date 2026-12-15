@@ -8,7 +8,6 @@ import {
   FALLBACK_IMAGE,
   HERO_BANNERS,
   Product,
-  formatINR,
 } from '../data/products';
 import { useStore } from '../context/StoreContext';
 
@@ -58,11 +57,10 @@ export const HomePage: React.FC = () => {
   const categoryCards = useMemo(() => {
     return CATEGORIES.map((cat, idx) => {
       const catProds = products.filter((p) => p.category === cat);
-      const minPrice = catProds.length > 0 ? Math.min(...catProds.map((p) => p.price)) : 1999;
       return {
         label: cat,
         count: catProds.length,
-        priceFrom: `From ${formatINR(minPrice)}`,
+        priceFrom: `${catProds.length} Models In Stock`,
         image: CATEGORY_IMAGES[cat] || FALLBACK_IMAGE,
         to: `/catalog?cat=${encodeURIComponent(cat)}`,
         tint: CATEGORY_TINTS[idx % CATEGORY_TINTS.length],
@@ -80,21 +78,27 @@ export const HomePage: React.FC = () => {
       if (!p.isBestSeller) return false;
       if (bestsellerTab === 'all') return true;
       if (bestsellerTab === 'cooling') {
-        return ['Air Conditioners', 'Refrigerators', 'Table & Pedestal Fans', 'Air Coolers'].includes(
+        return ['Air Conditioners', 'Refrigerators & Freezers', 'Fans', 'Air Coolers'].includes(
           p.category
         );
       }
       if (bestsellerTab === 'tech') {
-        return ['Smartphones', 'Laptops & Tablets', 'Smartwatches', 'Gaming & Peripherals'].includes(
+        return ['Inverters, Stabilizers & Batteries', 'Irons, Vacuums & Grooming', 'Geysers & Room Heaters'].includes(
           p.category
         );
       }
       if (bestsellerTab === 'tv-audio') {
-        return ['Smart TVs', 'Speakers & Soundbars', 'Earbuds & Headphones'].includes(p.category);
+        return ['LED & Smart TVs', 'Speakers & Soundbars'].includes(p.category);
       }
-      return ['Kitchen Appliances', 'Washing Machines', 'Water Heaters (Geysers)', 'Inverters & Stabilizers', 'Smart Home & Security'].includes(
-        p.category
-      );
+      return [
+        'Washing Machines',
+        'Chimneys',
+        'Gas Stoves & Cooktops',
+        'Microwaves & Air Fryers',
+        'Mixers, Juicers & Blenders',
+        'Kettles, Toasters & Kitchen',
+        'Water Purifiers & Dispensers',
+      ].includes(p.category);
     }).slice(0, 8);
   }, [products, bestsellerTab]);
 
@@ -175,7 +179,7 @@ export const HomePage: React.FC = () => {
                           </span>
                         </Link>
                         <span className="px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 font-mono text-[12px] text-white">
-                          Code: DIWALI10 · Instant ₹1,500 Off
+                          Ready in Store · GST Invoice Available
                         </span>
                       </div>
                     </div>
@@ -236,7 +240,7 @@ export const HomePage: React.FC = () => {
                     10% Instant Discount
                   </div>
                   <div className="text-[12px] text-gray-500 truncate">
-                    Up to ₹4,500 off + No-Cost EMI
+                    No-Cost EMI &amp; Store Offers
                   </div>
                 </div>
               </Link>
@@ -477,22 +481,18 @@ export const HomePage: React.FC = () => {
                     </div>
 
                     <div className="flex flex-col gap-2.5 pt-2">
-                      <div className="flex items-baseline gap-2">
-                        <span className="font-headline text-[19px] font-bold text-[#0F1111] tabular-nums">
-                          {formatINR(product.price)}
+                      <div className="flex items-center justify-between text-[12px]">
+                        <span className="font-semibold text-success">
+                          In Stock ({product.stockCount} available)
                         </span>
-                        {product.mrp > product.price && (
-                          <span className="text-[12px] text-gray-500 line-through tabular-nums">
-                            {formatINR(product.mrp)}
-                          </span>
-                        )}
+                        <span className="text-gray-500">Price on Request</span>
                       </div>
                       <button
                         type="button"
                         onClick={() => handleQuickAdd(product)}
                         className="w-full py-2.5 px-4 rounded-full bg-amazon-yellow hover:bg-amazon-yellow-hover text-[#0F1111] font-body text-[13px] font-medium shadow-sm transition-colors"
                       >
-                        {addedId === product.id ? '✓ Added to Cart' : 'Add to Cart'}
+                        {addedId === product.id ? '✓ Added to Enquiry' : 'Add to Enquiry'}
                       </button>
                     </div>
                   </article>
@@ -669,29 +669,18 @@ export const HomePage: React.FC = () => {
                   </div>
 
                   <div className="flex flex-col gap-3 pt-2 border-t border-gray-100">
-                    <div className="flex items-baseline justify-between">
-                      <div className="flex items-baseline gap-2">
-                        <span className="font-headline text-[20px] font-bold text-[#0F1111] tabular-nums">
-                          {formatINR(product.price)}
-                        </span>
-                        {product.mrp > product.price && (
-                          <span className="text-[12px] text-gray-400 line-through tabular-nums">
-                            {formatINR(product.mrp)}
-                          </span>
-                        )}
-                      </div>
-                      {product.discountPct > 0 && (
-                        <span className="text-[11px] font-bold text-deal-red">
-                          {product.discountPct}% off
-                        </span>
-                      )}
+                    <div className="flex items-center justify-between text-[12px]">
+                      <span className="font-semibold text-success">
+                        In Stock ({product.stockCount} units)
+                      </span>
+                      <span className="font-medium text-[#007185]">Enquire for Price</span>
                     </div>
                     <button
                       type="button"
                       onClick={() => handleQuickAdd(product)}
                       className="w-full py-2.5 px-4 rounded-full bg-amazon-yellow hover:bg-amazon-yellow-hover text-[#0F1111] font-body text-[13px] font-medium shadow-sm transition-colors"
                     >
-                      {addedId === product.id ? '✓ Added to Cart' : 'Add to Cart'}
+                      {addedId === product.id ? '✓ Added to Enquiry' : 'Add to Enquiry'}
                     </button>
                   </div>
                 </article>

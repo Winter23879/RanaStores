@@ -1,6 +1,5 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { formatINR } from '../data/products';
 import { useStore } from '../context/StoreContext';
 
 export const CompareBar: React.FC = () => {
@@ -94,13 +93,11 @@ export const CompareBar: React.FC = () => {
                           >
                             {p.title}
                           </Link>
-                          <div className="flex items-baseline gap-2">
-                            <span className="font-headline text-[16px] font-bold text-[#0F1111]">
-                              {formatINR(p.price)}
+                          <div className="flex items-center gap-2 text-[12px]">
+                            <span className="font-semibold text-success">
+                              In Stock ({p.stockCount})
                             </span>
-                            <span className="text-[11px] font-bold text-deal-red">
-                              {p.discountPct}% off
-                            </span>
+                            <span className="text-[#007185]">· Price on Request</span>
                           </div>
                           <button
                             type="button"

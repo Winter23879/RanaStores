@@ -6,66 +6,59 @@ import {
   CATEGORIES,
   FALLBACK_IMAGE,
   Product,
-  formatINR,
 } from '../data/products';
 import { resolveActiveFilterGroups } from '../data/categoryFilters';
 import { useStore } from '../context/StoreContext';
 
 const CATEGORY_PILLS = [
-  { id: 'all', label: 'Browse more' },
+  { id: 'all', label: 'Browse all' },
   ...CATEGORIES.map((c) => ({ id: c, label: c })),
-  { id: '5star', label: '5-Star Energy Savers' },
-  { id: 'emi', label: 'No-Cost EMI Deals' },
-  { id: 'under5k', label: 'Under ₹5,000' },
+  { id: '5star', label: '5-Star & BLDC' },
 ];
 
 const CATEGORY_GROUPS: { groupId: string; groupLabel: string; children: string[] }[] = [
   {
     groupId: 'group-cooling',
     groupLabel: 'Cooling & Climate',
-    children: ['Air Conditioners', 'Air Coolers', 'Table & Pedestal Fans'],
+    children: ['Air Conditioners', 'Air Coolers', 'Fans'],
   },
   {
     groupId: 'group-appliances',
-    groupLabel: 'Home & Kitchen Appliances',
+    groupLabel: 'Large Home Appliances',
     children: [
-      'Refrigerators',
+      'Refrigerators & Freezers',
       'Washing Machines',
-      'Kitchen Appliances',
-      'Water Heaters (Geysers)',
-      'Inverters & Stabilizers',
+      'Water Purifiers & Dispensers',
+      'Geysers & Room Heaters',
+      'Inverters, Stabilizers & Batteries',
     ],
   },
   {
-    groupId: 'group-tv-audio',
-    groupLabel: 'TV, Audio & Gaming',
+    groupId: 'group-kitchen',
+    groupLabel: 'Kitchen & Cooking',
     children: [
-      'Smart TVs',
-      'Speakers & Soundbars',
-      'Earbuds & Headphones',
-      'Gaming & Peripherals',
+      'Chimneys',
+      'Gas Stoves & Cooktops',
+      'Microwaves & Air Fryers',
+      'Mixers, Juicers & Blenders',
+      'Kettles, Toasters & Kitchen',
     ],
   },
   {
-    groupId: 'group-mobile-laptops',
-    groupLabel: 'Mobiles, Laptops & Smart Home',
-    children: ['Smartphones', 'Laptops & Tablets', 'Smartwatches', 'Smart Home & Security'],
+    groupId: 'group-tv-care',
+    groupLabel: 'TV, Audio & Home Care',
+    children: ['LED & Smart TVs', 'Speakers & Soundbars', 'Irons, Vacuums & Grooming'],
   },
 ];
 
 const POPULAR_IDEAS = [
   'Air Conditioners',
-  'Smartphones',
-  'Laptops & Tablets',
-  'Smart TVs',
-  'Kitchen Appliances',
-  'Gaming & Peripherals',
+  'Refrigerators & Freezers',
+  'Washing Machines',
+  'Fans',
+  'Gas Stoves & Cooktops',
+  'Chimneys',
 ];
-
-const PRICE_MIN = 1000;
-const PRICE_MAX = 135000;
-
-const HISTOGRAM_HEIGHTS = [24, 58, 72, 64, 48, 38, 44, 56, 36, 28, 34, 22, 18, 16, 20];
 
 function renderStars(rating: number) {
   const full = Math.floor(rating);
@@ -90,7 +83,6 @@ export const CatalogPage: React.FC = () => {
     products,
     getProductById,
     cart,
-    totalSale,
     addToCart,
     updateQty,
     wishlist,
@@ -114,8 +106,6 @@ export const CatalogPage: React.FC = () => {
   const [expressOnly, setExpressOnly] = useState(false);
   const [freeInstallOnly, setFreeInstallOnly] = useState(false);
   const [minRating, setMinRating] = useState<number>(0);
-  const [minDiscount, setMinDiscount] = useState<number>(0);
-  const [priceRange, setPriceRange] = useState<[number, number]>([PRICE_MIN, PRICE_MAX]);
   const [dealFilter, setDealFilter] = useState<'all' | 'diwali' | 'bestseller' | 'coupon' | 'emi'>('all');
   const [payOnDeliveryOnly, setPayOnDeliveryOnly] = useState(false);
   const [topBrandsOnly, setTopBrandsOnly] = useState(false);
@@ -135,9 +125,7 @@ export const CatalogPage: React.FC = () => {
     setSelectedAttrs([]);
   }, [activePill, searchQuery]);
 
-  const [sortBy, setSortBy] = useState<
-    'featured' | 'price-asc' | 'price-desc' | 'discount-desc' | 'rating-desc'
-  >('featured');
+  const [sortBy, setSortBy] = useState<'featured' | 'rating-desc'>('featured');
   const [justAddedId, setJustAddedId] = useState<string | null>(null);
   const [showMobileFilters, setShowMobileFilters] = useState(false);
   const [tickSeconds, setTickSeconds] = useState(0);
@@ -149,13 +137,11 @@ export const CatalogPage: React.FC = () => {
     for (const p of products) {
       if (activePill === '5star' && p.beeStars !== 5) continue;
       else if (activePill === 'emi' && !p.offers.includes('emi')) continue;
-      else if (activePill === 'under5k' && p.price > 5000) continue;
       else if (groupMatch && !groupMatch.children.includes(p.category)) continue;
       else if (
         activePill !== 'all' &&
         activePill !== '5star' &&
         activePill !== 'emi' &&
-        activePill !== 'under5k' &&
         !groupMatch &&
         p.category !== activePill
       ) {
@@ -212,8 +198,6 @@ export const CatalogPage: React.FC = () => {
     setExpressOnly(false);
     setFreeInstallOnly(false);
     setMinRating(0);
-    setMinDiscount(0);
-    setPriceRange([PRICE_MIN, PRICE_MAX]);
     setDealFilter('all');
     setPayOnDeliveryOnly(false);
     setTopBrandsOnly(false);
@@ -234,9 +218,6 @@ export const CatalogPage: React.FC = () => {
     expressOnly ||
     freeInstallOnly ||
     minRating > 0 ||
-    minDiscount > 0 ||
-    priceRange[0] > PRICE_MIN ||
-    priceRange[1] < PRICE_MAX ||
     dealFilter !== 'all' ||
     payOnDeliveryOnly ||
     topBrandsOnly ||
@@ -254,8 +235,6 @@ export const CatalogPage: React.FC = () => {
         if (p.beeStars !== 5) return false;
       } else if (activePill === 'emi') {
         if (!p.offers.includes('emi')) return false;
-      } else if (activePill === 'under5k') {
-        if (p.price > 5000) return false;
       } else if (groupMatch) {
         if (!groupMatch.children.includes(p.category)) return false;
       } else if (activePill !== 'all') {
@@ -266,9 +245,6 @@ export const CatalogPage: React.FC = () => {
       if (freeInstallOnly && !p.offers.includes('install')) return false;
       if (selectedBrands.length > 0 && !selectedBrands.includes(p.brand)) return false;
       if (minRating > 0 && p.rating < minRating) return false;
-      if (minDiscount > 0 && p.discountPct < minDiscount) return false;
-      if (p.price < priceRange[0]) return false;
-      if (priceRange[1] < PRICE_MAX && p.price > priceRange[1]) return false;
 
       if (dealFilter === 'diwali' && !p.isDealOfTheDay && !p.offers.includes('diwali')) return false;
       if (dealFilter === 'bestseller' && !p.isBestSeller) return false;
@@ -302,10 +278,7 @@ export const CatalogPage: React.FC = () => {
     });
 
     const sorted = [...base];
-    if (sortBy === 'price-asc') sorted.sort((a, b) => a.price - b.price);
-    else if (sortBy === 'price-desc') sorted.sort((a, b) => b.price - a.price);
-    else if (sortBy === 'discount-desc') sorted.sort((a, b) => b.discountPct - a.discountPct);
-    else if (sortBy === 'rating-desc') sorted.sort((a, b) => b.rating - a.rating);
+    if (sortBy === 'rating-desc') sorted.sort((a, b) => b.rating - a.rating);
     return sorted;
   }, [
     activePill,
@@ -313,8 +286,6 @@ export const CatalogPage: React.FC = () => {
     freeInstallOnly,
     selectedBrands,
     minRating,
-    minDiscount,
-    priceRange,
     dealFilter,
     payOnDeliveryOnly,
     topBrandsOnly,
@@ -338,9 +309,6 @@ export const CatalogPage: React.FC = () => {
 
   const visibleIdeas = showAllIdeas ? POPULAR_IDEAS : POPULAR_IDEAS.slice(0, 4);
   const visibleBrands = showAllBrands ? allBrandsSorted : allBrandsSorted.slice(0, 7);
-
-  const priceLeftPct = ((priceRange[0] - PRICE_MIN) / (PRICE_MAX - PRICE_MIN)) * 100;
-  const priceRightPct = ((priceRange[1] - PRICE_MIN) / (PRICE_MAX - PRICE_MIN)) * 100;
 
   const selectCategory = (catId: string) => {
     setActivePill(catId);
@@ -554,104 +522,12 @@ export const CatalogPage: React.FC = () => {
         </button>
       </div>
 
-      {/* 6. Discount */}
+      {/* 6. Store Availability */}
       <div className="flex flex-col gap-1">
-        <span className="font-bold text-[13px] text-[#0F1111]">Discount</span>
-        {[10, 20, 25, 35, 50].map((pct) => (
-          <button
-            key={pct}
-            type="button"
-            onClick={() => setMinDiscount((prev) => (prev === pct ? 0 : pct))}
-            className={`text-left text-[13px] hover:text-[#C7511F] w-fit ${
-              minDiscount === pct ? 'font-bold text-amazon-teal' : 'text-[#0F1111]'
-            }`}
-          >
-            {pct}% Off or more
-          </button>
-        ))}
-      </div>
-
-      {/* 7. Price */}
-      <div className="flex flex-col gap-2">
-        <span className="font-bold text-[13px] text-[#0F1111]">Price</span>
-        <span className="font-bold text-[13px] text-[#0F1111] tabular-nums">
-          {formatINR(priceRange[0])} – {formatINR(priceRange[1])}
-          {priceRange[1] === PRICE_MAX ? '+' : ''}
+        <span className="font-bold text-[13px] text-[#0F1111]">Stock Availability</span>
+        <span className="text-[12px] text-success font-medium">
+          Showing only Ready-in-Store items (&gt; 0 stock)
         </span>
-
-        <div className="pt-1">
-          <div className="flex items-end justify-between gap-[3px] h-10 px-1 mb-[-4px]">
-            {HISTOGRAM_HEIGHTS.map((h, idx) => {
-              const pctPos = (idx / (HISTOGRAM_HEIGHTS.length - 1)) * 100;
-              const inRange = pctPos >= priceLeftPct && pctPos <= priceRightPct;
-              return (
-                <div
-                  key={idx}
-                  className={`flex-1 rounded-t-full transition-colors ${
-                    inRange ? 'bg-[#1D6FA5]' : 'bg-[#D5D9D9]'
-                  }`}
-                  style={{ height: `${h}%` }}
-                />
-              );
-            })}
-          </div>
-          <div className="dual-range-track my-1">
-            <div
-              className="dual-range-fill"
-              style={{ left: `${priceLeftPct}%`, width: `${priceRightPct - priceLeftPct}%` }}
-            />
-            <input
-              type="range"
-              aria-label="Minimum price"
-              min={PRICE_MIN}
-              max={PRICE_MAX}
-              step={1000}
-              value={priceRange[0]}
-              onChange={(e) => {
-                const val = Math.min(Number(e.target.value), priceRange[1] - 2000);
-                setPriceRange([val, priceRange[1]]);
-              }}
-              className="dual-range-input"
-            />
-            <input
-              type="range"
-              aria-label="Maximum price"
-              min={PRICE_MIN}
-              max={PRICE_MAX}
-              step={1000}
-              value={priceRange[1]}
-              onChange={(e) => {
-                const val = Math.max(Number(e.target.value), priceRange[0] + 2000);
-                setPriceRange([priceRange[0], val]);
-              }}
-              className="dual-range-input"
-            />
-          </div>
-        </div>
-
-        <div className="flex flex-col gap-1 pt-1">
-          {[
-            { label: 'Up to ₹5,000', range: [PRICE_MIN, 5000] as [number, number] },
-            { label: '₹5,000 - ₹15,000', range: [5000, 15000] as [number, number] },
-            { label: '₹15,000 - ₹35,000', range: [15000, 35000] as [number, number] },
-            { label: '₹35,000 - ₹70,000', range: [35000, 70000] as [number, number] },
-            { label: 'Over ₹70,000', range: [70000, PRICE_MAX] as [number, number] },
-          ].map((b) => {
-            const active = priceRange[0] === b.range[0] && priceRange[1] === b.range[1];
-            return (
-              <button
-                key={b.label}
-                type="button"
-                onClick={() => setPriceRange(active ? [PRICE_MIN, PRICE_MAX] : b.range)}
-                className={`text-left text-[13px] hover:text-[#C7511F] w-fit ${
-                  active ? 'font-bold text-amazon-teal' : ''
-                }`}
-              >
-                {b.label}
-              </button>
-            );
-          })}
-        </div>
       </div>
 
       {/* 8. Deals & Discounts */}
@@ -872,9 +748,6 @@ export const CatalogPage: React.FC = () => {
                 className="rounded-full border border-[#D5D9D9] bg-[#F0F2F2] hover:bg-[#E3E6E6] px-3.5 py-1.5 text-[12px] font-medium text-[#0F1111] cursor-pointer focus:outline-none"
               >
                 <option value="featured">Sort by: Featured</option>
-                <option value="discount-desc">Discount: High to Low</option>
-                <option value="price-asc">Price: Low to High</option>
-                <option value="price-desc">Price: High to Low</option>
                 <option value="rating-desc">Avg. Customer Review</option>
               </select>
 
@@ -1038,18 +911,13 @@ export const CatalogPage: React.FC = () => {
                           </span>
                         </div>
 
-                        <div className="flex items-baseline gap-1.5 mt-1 flex-wrap">
-                          <span className="text-[18px] font-bold text-[#0F1111] tabular-nums leading-none">
-                            {formatINR(product.price)}
+                        <div className="flex items-center justify-between gap-1.5 mt-1 flex-wrap text-[12px]">
+                          <span className="font-bold text-success">
+                            In Stock ({product.stockCount})
                           </span>
-                          {product.mrp > product.price && (
-                            <span className="text-[11px] text-[#565959]">
-                              M.R.P.:{' '}
-                              <span className="line-through tabular-nums">
-                                {formatINR(product.mrp)}
-                              </span>
-                            </span>
-                          )}
+                          <span className="text-[#007185] font-medium">
+                            Price on Request
+                          </span>
                         </div>
 
                         <Link
@@ -1123,9 +991,9 @@ export const CatalogPage: React.FC = () => {
               className="hidden md:flex flex-col w-[172px] shrink-0 border-l border-[#E7E7E7] pl-3 sticky top-[132px] max-h-[calc(100vh-146px)]"
             >
               <div className="flex flex-col items-center text-center pb-3 border-b border-[#E7E7E7]">
-                <span className="text-[12px] text-[#0F1111]">Subtotal</span>
-                <span className="text-[15px] font-bold text-[#B12704] tabular-nums">
-                  {formatINR(totalSale)}
+                <span className="text-[12px] text-[#0F1111]">Enquiry Basket</span>
+                <span className="text-[15px] font-bold text-[#007185] tabular-nums">
+                  {cart.reduce((s, i) => s + i.quantity, 0)} Item(s)
                 </span>
                 {cart.length > 0 && (
                   <Link
@@ -1168,8 +1036,8 @@ export const CatalogPage: React.FC = () => {
                             className="max-h-full max-w-full object-contain rounded"
                           />
                         </Link>
-                        <span className="text-[13px] font-bold text-[#0F1111] tabular-nums">
-                          {formatINR(item.unitPrice * item.quantity)}
+                        <span className="text-[12px] font-semibold text-[#007185]">
+                          In Stock ({prod.stockCount})
                         </span>
                         <div className="w-[116px] h-7 rounded-full border-2 border-amazon-yellow bg-white flex items-center justify-between px-2">
                           <button

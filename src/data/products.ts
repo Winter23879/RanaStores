@@ -4,7 +4,6 @@ import {
   CategoryName,
   FALLBACK_IMAGE,
   HERO_BANNERS,
-  PRODUCT_IMAGES,
   RAW_PRODUCTS,
   RawProduct,
 } from './catalogRaw';
@@ -117,35 +116,52 @@ const INDIAN_BRANDS = new Set([
   'Usha',
   'Bajaj',
   'Havells',
-  'Atomberg',
-  'Orient Electric',
+  'Orient',
   'IFB',
   'boAt',
-  'Noise',
   'Sujata',
   'Prestige',
   'Symphony',
-  'Racold',
-  'Luminous',
   'V-Guard',
   'Microtek',
-  'Qubo',
+  'Kent',
+  'Livpure',
+  'Pureit',
+  'Sunflame',
+  'Eureka Forbes',
+  'Kenstar',
+  'Padmini',
+  'Surya Flame',
+  'Polar',
+  'Sonata',
+  'Yeti',
+  'Ravi',
+  'Agaro',
+  'Inalsa',
 ]);
 
 const TOP_BRANDS = new Set([
   'LG',
   'Daikin',
   'Samsung',
-  'Sony',
-  'Apple',
-  'OnePlus',
-  'HP',
-  'Lenovo',
+  'Whirlpool',
+  'Haier',
   'Bosch',
-  'Atomberg',
-  'JBL',
   'Philips',
   'Voltas',
+  'Hitachi',
+  'O General',
+  'IFB',
+  'Crompton',
+  'Orient',
+  'Havells',
+  'Bajaj',
+  'Symphony',
+  'Sujata',
+  'Sunflame',
+  'Kent',
+  'Pureit',
+  'AO Smith',
 ]);
 
 const DEFAULT_REVIEWS: ProductReview[] = [
@@ -171,11 +187,10 @@ const DEFAULT_REVIEWS: ProductReview[] = [
   },
 ];
 
-function enrichProduct(raw: RawProduct, idx: number): Product {
-  const media = PRODUCT_IMAGES[raw.id];
-  const mainImg = media?.main || CATEGORY_IMAGES[raw.category] || FALLBACK_IMAGE;
+function enrichProduct(raw: RawProduct): Product {
+  const mainImg = raw.image || CATEGORY_IMAGES[raw.category] || FALLBACK_IMAGE;
   const baseGallery =
-    media?.gallery && media.gallery.length > 0 ? media.gallery : [mainImg];
+    raw.gallery && raw.gallery.length > 0 ? raw.gallery : [mainImg];
   const catImg = CATEGORY_IMAGES[raw.category];
   const gallerySet = Array.from(
     new Set([
@@ -184,7 +199,6 @@ function enrichProduct(raw: RawProduct, idx: number): Product {
       mainImg,
     ])
   );
-  // Ensure at least 4 thumbnail slots for the vertical gallery rail
   const galleryList =
     gallerySet.length >= 4
       ? gallerySet
@@ -192,62 +206,36 @@ function enrichProduct(raw: RawProduct, idx: number): Product {
 
   const isInstallCategory =
     raw.category === 'Air Conditioners' ||
-    raw.category === 'Smart TVs' ||
+    raw.category === 'LED & Smart TVs' ||
     raw.category === 'Washing Machines' ||
-    raw.category === 'Water Heaters (Geysers)';
+    raw.category === 'Geysers & Room Heaters' ||
+    raw.category === 'Chimneys' ||
+    raw.category === 'Water Purifiers & Dispensers';
 
   const offers: ('diwali' | 'emi' | 'exchange' | 'install')[] = [];
-  if (raw.discountPercent >= 15 || raw.isDealOfTheDay) offers.push('diwali');
-  if (raw.price >= 5000) offers.push('emi');
+  if (raw.isDealOfTheDay) offers.push('diwali');
+  offers.push('emi');
   if (
     raw.category === 'Air Conditioners' ||
-    raw.category === 'Refrigerators' ||
+    raw.category === 'Refrigerators & Freezers' ||
     raw.category === 'Washing Machines' ||
-    raw.category === 'Smartphones' ||
-    raw.category === 'Smart TVs'
+    raw.category === 'LED & Smart TVs'
   ) {
     offers.push('exchange');
   }
   if (isInstallCategory) offers.push('install');
 
+  const upper = raw.name.toUpperCase();
   const beeStars: 3 | 4 | 5 =
-    raw.name.includes('5 Star') || raw.name.includes('BLDC') || raw.rating >= 4.7
+    upper.includes('5*') || upper.includes('5 STAR') || upper.includes('BLDC')
       ? 5
-      : raw.name.includes('3 Star') || raw.rating < 4.4
+      : upper.includes('3*') || upper.includes('3 STAR')
         ? 3
         : 4;
 
-  const specBadge =
-    raw.highlights[0]?.split(' ').slice(0, 3).join(' ') || raw.category;
+  const specBadge = raw.pdfCategory;
 
-  const variants: ProductVariant[] | undefined =
-    raw.category === 'Air Conditioners'
-      ? [
-          {
-            label: '1.0 Ton',
-            price: Math.max(25990, raw.price - 7000),
-            mrp: Math.max(41990, raw.mrp - 9000),
-            emi: `${formatINR(Math.round(Math.max(25990, raw.price - 7000) / 12))}/month`,
-          },
-          {
-            label: '1.5 Ton',
-            price: raw.price,
-            mrp: raw.mrp,
-            emi: `${formatINR(Math.round(raw.price / 12))}/month`,
-          },
-          {
-            label: '2.0 Ton',
-            price: raw.price + 10000,
-            mrp: raw.mrp + 14000,
-            emi: `${formatINR(Math.round((raw.price + 10000) / 12))}/month`,
-          },
-        ]
-      : undefined;
-
-  const fullSpecTitle =
-    raw.highlights.length > 0
-      ? `${raw.name}, ${raw.highlights.join(', ')}, ${raw.sku}`
-      : raw.name;
+  const fullSpecTitle = raw.name;
 
   return {
     id: raw.id,
@@ -257,52 +245,48 @@ function enrichProduct(raw: RawProduct, idx: number): Product {
     brand: raw.brand,
     modelCode: raw.sku,
     category: raw.category,
-    categoryLabel: raw.category,
+    categoryLabel: raw.pdfCategory,
     image: mainImg,
     gallery: galleryList.map((src, i) => ({
       src,
       alt: `${raw.name} view ${i + 1}`,
     })),
-    price: raw.price,
-    mrp: raw.mrp,
-    discountPct: raw.discountPercent,
+    price: 0,
+    mrp: 0,
+    discountPct: 0,
     rating: raw.rating,
     reviewCount: raw.reviewCount,
     reviewCountLabel: formatReviewCount(raw.reviewCount),
-    boughtLabel: `${Math.max(2, Math.round(raw.reviewCount / 10))}0+ bought in past month`,
-    dealBadgeText: raw.isDealOfTheDay
-      ? 'Deal of the Day'
-      : raw.discountPercent > 0
-        ? 'Limited time deal'
-        : 'Best Seller',
-    dealCountdownSeconds: raw.isDealOfTheDay ? (4 + (idx % 4)) * 3600 + 28 * 60 : undefined,
-    variantHint: variants ? '+3 capacities' : undefined,
-    couponHint: raw.price >= 10000 ? 'Save ₹1,500 with DIWALI10' : undefined,
+    boughtLabel: `${raw.stockCount} unit${raw.stockCount > 1 ? 's' : ''} available in store`,
+    dealBadgeText: raw.stockCount >= 5 ? 'In High Stock' : 'Available in Store',
+    dealCountdownSeconds: undefined,
+    variantHint: undefined,
+    couponHint: undefined,
     beeStars,
     specBadge,
-    subtitle: raw.highlights.slice(0, 2).join(' · '),
+    subtitle: `${raw.pdfCategory} · ${raw.brand} · ${raw.stockCount} in stock`,
     deliveryNote: isInstallCategory
-      ? 'Free delivery & installation by Tomorrow'
-      : 'Free 24-hour delivery by Tomorrow',
-    expressDelivery: raw.stockCount >= 10,
+      ? 'Store pickup & doorstep installation available'
+      : 'Ready for same-day store pickup or local delivery',
+    expressDelivery: raw.stockCount >= 2,
     offers,
-    roomSize: raw.price >= 35000 ? 'large' : raw.price >= 12000 ? 'medium' : 'small',
+    roomSize: 'medium',
     inStock: raw.inStock,
     stockCount: raw.stockCount,
     isFeatured: raw.isFeatured,
     isBestSeller: raw.isBestSeller,
     isDealOfTheDay: raw.isDealOfTheDay,
-    payOnDelivery: raw.price <= 60000,
+    payOnDelivery: true,
     topBrand: TOP_BRANDS.has(raw.brand),
-    seller: raw.price >= 30000 ? 'Brand Authorized Store' : 'Rana Stores Direct',
+    seller: TOP_BRANDS.has(raw.brand) ? 'Brand Authorized Store' : 'Rana Stores Direct',
     origin: INDIAN_BRANDS.has(raw.brand) ? 'India' : 'International',
     arrivalDays: raw.isFeatured || raw.isDealOfTheDay ? 30 : 90,
-    variants,
+    variants: undefined,
     specs: [
       { label: 'Brand & SKU', value: `${raw.brand} (${raw.sku})`, mono: true },
-      { label: 'Category', value: raw.category },
-      { label: 'Key Feature', value: raw.highlights[0] || 'Genuine Brand Spec' },
-      { label: 'Warranty', value: '1 Year Brand Comprehensive Warranty' },
+      { label: 'Store Category', value: raw.category },
+      { label: 'Sub-Type', value: raw.pdfCategory },
+      { label: 'Available Stock', value: `${raw.stockCount} unit${raw.stockCount > 1 ? 's' : ''}` },
     ],
     highlights: raw.highlights,
     aboutItems: raw.highlights.map((h) => ({

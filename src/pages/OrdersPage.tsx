@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
-import { formatINR } from '../data/products';
 import { OrderRecord, useStore } from '../context/StoreContext';
 
 export const OrdersPage: React.FC = () => {
@@ -44,10 +43,8 @@ export const OrdersPage: React.FC = () => {
                     <div className="font-semibold">{order.date}</div>
                   </div>
                   <div>
-                    <div className="text-[11px] uppercase text-gray-500">Total</div>
-                    <div className="font-mono font-bold tabular-nums">
-                      {formatINR(order.totalPaid)}
-                    </div>
+                    <div className="text-[11px] uppercase text-gray-500">Pricing</div>
+                    <div className="font-semibold text-[#007185]">Store Quote</div>
                   </div>
                   <div>
                     <div className="text-[11px] uppercase text-gray-500">Payment</div>
@@ -122,7 +119,7 @@ export const OrdersPage: React.FC = () => {
                             {prod.title}
                           </Link>
                           <div className="text-[13px] text-gray-500 mt-0.5">
-                            Qty: {item.quantity} · {formatINR(item.unitPrice)} each
+                            Qty: {item.quantity} · Price on Request
                           </div>
                         </div>
                         <Link
@@ -178,20 +175,12 @@ export const OrdersPage: React.FC = () => {
             </div>
             <div className="bg-[#F7F7F7] rounded-xl p-4 text-[13px] space-y-2">
               <div className="flex justify-between">
-                <span>Taxable Value (Excl. 18% GST)</span>
-                <span className="font-mono">
-                  {formatINR(Math.round(invoiceOrder.totalPaid / 1.18))}
-                </span>
-              </div>
-              <div className="flex justify-between">
-                <span>CGST (9%) + SGST (9%)</span>
-                <span className="font-mono">
-                  {formatINR(invoiceOrder.totalPaid - Math.round(invoiceOrder.totalPaid / 1.18))}
-                </span>
+                <span>Pricing Mode</span>
+                <span className="font-semibold text-[#007185]">Store Quote / GST Invoice</span>
               </div>
               <div className="flex justify-between pt-2 border-t border-gray-200 font-bold text-[15px]">
-                <span>Total Invoice Amount</span>
-                <span className="font-mono">{formatINR(invoiceOrder.totalPaid)}</span>
+                <span>Items</span>
+                <span>{invoiceOrder.items.reduce((s, i) => s + i.quantity, 0)} unit(s)</span>
               </div>
             </div>
             <button

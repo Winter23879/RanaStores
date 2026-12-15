@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
-import { FALLBACK_IMAGE, Product, formatINR } from '../data/products';
+import { FALLBACK_IMAGE, Product } from '../data/products';
 import { buildDefaultSpecSections } from '../data/categorySpecs';
 import { useStore } from '../context/StoreContext';
 
@@ -79,8 +79,8 @@ export const ProductDetailPage: React.FC = () => {
       (p) => p.id !== product.id && p.category !== product.category
     );
     return [
-      others.find((p) => p.category === 'Inverters & Stabilizers') || others[0],
-      others.find((p) => p.category === 'Smart Home & Security') || others[1],
+      others.find((p) => p.category === 'Inverters, Stabilizers & Batteries') || others[0],
+      others.find((p) => p.category === 'Irons, Vacuums & Grooming') || others[1],
     ].filter((x): x is Product => Boolean(x));
   }, [products, product]);
 
@@ -109,11 +109,9 @@ export const ProductDetailPage: React.FC = () => {
   const activeVariant = product.variants?.[selectedVariantIdx];
   const basePrice = activeVariant?.price ?? product.price;
   const activeMrp = activeVariant?.mrp ?? product.mrp;
-  const exchangeValue = exchangeApplied ? Math.min(5500, Math.round(basePrice * 0.14)) : 0;
-  const protectionPrice = protectionPlan === '1yr' ? 1499 : protectionPlan === '2yr' ? 2499 : 0;
-  const displayPrice = Math.max(999, basePrice - exchangeValue);
-  const emiLabel =
-    activeVariant?.emi ?? `${formatINR(Math.round(displayPrice / 12))}/month`;
+  const protectionPrice = protectionPlan === '1yr' ? 1 : protectionPlan === '2yr' ? 2 : 0;
+  const displayPrice = basePrice;
+  const emiLabel = 'No-Cost EMI Available in Store';
 
   const isWish = wishlist.includes(product.id);
   const isComparing = compareIds.includes(product.id);
@@ -166,9 +164,6 @@ export const ProductDetailPage: React.FC = () => {
     });
   };
 
-  const fbtTotal =
-    (fbtSelected[product.id] ? displayPrice : 0) +
-    fbtItems.reduce((sum, item) => sum + (fbtSelected[item.id] ? item.price : 0), 0);
   const fbtCount =
     (fbtSelected[product.id] ? 1 : 0) +
     fbtItems.filter((item) => fbtSelected[item.id]).length;
@@ -420,31 +415,24 @@ export const ProductDetailPage: React.FC = () => {
               <span className="text-[12px] text-[#565959]">{product.boughtLabel}</span>
             </div>
 
-            {/* Price & EMI */}
+            {/* Availability & Store Quote (No prices shown) */}
             <div className="flex flex-col gap-1 pb-3 border-b border-[#E7E7E7]">
-              <div className="flex items-baseline gap-2.5">
-                {product.discountPct > 0 && (
-                  <span className="text-[24px] font-light text-[#CC0C39] tabular-nums">
-                    -{product.discountPct}%
-                  </span>
-                )}
-                <span className="font-headline text-[28px] font-medium text-[#0F1111] tabular-nums">
-                  {formatINR(displayPrice)}
+              <div className="flex items-center gap-2.5">
+                <span className="font-headline text-[22px] font-bold text-[#007185]">
+                  Price on Request
+                </span>
+                <span className="px-2.5 py-0.5 rounded-full bg-success/10 text-success text-[12px] font-semibold">
+                  In Stock ({product.stockCount} available)
                 </span>
               </div>
-              {activeMrp > displayPrice && (
-                <div className="text-[12px] text-[#565959]">
-                  M.R.P.:{' '}
-                  <span className="line-through tabular-nums">{formatINR(activeMrp)}</span>
-                </div>
-              )}
-              <div className="text-[13px] text-[#0F1111]">Inclusive of all taxes</div>
               <div className="text-[13px] text-[#0F1111]">
-                <strong>EMI</strong> starts at{' '}
-                <span className="font-mono font-semibold">{emiLabel}</span>. No Cost EMI available
+                Contact Rana Stores for today&apos;s best store quote &amp; festive offers.
+              </div>
+              <div className="text-[13px] text-[#0F1111]">
+                <strong>EMI:</strong> <span className="font-semibold">{emiLabel}</span>
               </div>
               <div className="text-[12px] text-[#007185]">
-                Save up to 18% with GST input tax credit on Rana Business invoices.
+                GST Input Tax Credit invoice available on all purchases.
               </div>
             </div>
 
@@ -500,9 +488,6 @@ export const ProductDetailPage: React.FC = () => {
                       }`}
                     >
                       <div>{v.label}</div>
-                      <div className="font-mono text-[11px] text-[#565959]">
-                        {formatINR(v.price)}
-                      </div>
                     </button>
                   ))}
                 </div>
@@ -562,8 +547,8 @@ export const ProductDetailPage: React.FC = () => {
 
           {/* RIGHT 3 COLS: Buy Box with Trust Icons ABOVE Add to Cart */}
           <aside className="lg:col-span-3 lg:sticky lg:top-28 border border-[#D5D9D9] rounded-[10px] p-4 bg-white flex flex-col gap-3 text-[13px]">
-            <div className="font-headline text-[24px] font-medium text-[#0F1111] tabular-nums">
-              {formatINR(displayPrice + protectionPrice)}
+            <div className="font-headline text-[20px] font-bold text-[#007185]">
+              Price on Request
             </div>
 
             <div className="text-[13px] leading-snug">
@@ -692,8 +677,7 @@ export const ProductDetailPage: React.FC = () => {
                   className="mt-0.5"
                 />
                 <span className="text-[#007185]">
-                  1 Year Total Protection Plan for{' '}
-                  <strong className="text-[#B12704]">₹1,499</strong>
+                  1 Year Total Protection Plan (Ask Store)
                 </span>
               </label>
               <label className="flex items-start gap-2 cursor-pointer">
@@ -706,8 +690,7 @@ export const ProductDetailPage: React.FC = () => {
                   className="mt-0.5"
                 />
                 <span className="text-[#007185]">
-                  2 Year Extended Warranty Plan for{' '}
-                  <strong className="text-[#B12704]">₹2,499</strong>
+                  2 Year Extended Warranty Plan (Ask Store)
                 </span>
               </label>
             </div>
@@ -740,8 +723,8 @@ export const ProductDetailPage: React.FC = () => {
                           }
                           className="rounded text-[#007185]"
                         />
-                        <span className="font-mono text-[12px] font-bold text-[#B12704]">
-                          {formatINR(item.id === product.id ? displayPrice : item.price)}
+                        <span className="text-[11px] font-semibold text-success">
+                          In Stock ({item.stockCount})
                         </span>
                       </div>
                       <img
@@ -762,9 +745,9 @@ export const ProductDetailPage: React.FC = () => {
 
               <div className="flex flex-col items-center lg:items-start gap-2 shrink-0">
                 <div className="text-[14px]">
-                  Total price:{' '}
-                  <strong className="text-[20px] text-[#B12704] tabular-nums">
-                    {formatINR(fbtTotal)}
+                  Selected:{' '}
+                  <strong className="text-[18px] text-[#007185]">
+                    {fbtCount} {fbtCount === 1 ? 'item' : 'items'} · Price on Request
                   </strong>
                 </div>
                 <button
@@ -820,8 +803,8 @@ export const ProductDetailPage: React.FC = () => {
                     </div>
                   </Link>
                   <div className="flex items-center justify-between pt-1">
-                    <span className="font-headline text-[16px] font-bold text-[#B12704]">
-                      {formatINR(rel.price)}
+                    <span className="text-[12px] font-semibold text-success">
+                      In Stock ({rel.stockCount})
                     </span>
                     <button
                       type="button"
@@ -867,8 +850,8 @@ export const ProductDetailPage: React.FC = () => {
                     ★ {item.rating.toFixed(1)}{' '}
                     <span className="text-[#007185] font-normal">({item.reviewCountLabel})</span>
                   </div>
-                  <div className="font-headline text-[16px] font-bold text-[#0F1111]">
-                    {formatINR(item.price)}
+                  <div className="text-[12px] font-semibold text-success">
+                    In Stock ({item.stockCount}) · Price on Request
                   </div>
                 </Link>
               ))}
